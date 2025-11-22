@@ -1,0 +1,3932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>袂花学校学生会管理系统</title>
+    <style>
+        /* 所有原有样式保持不变 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        }
+        
+        .login-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 400px;
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #2575fc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #1a68e8;
+        }
+        
+        .header {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .user-menu {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: white;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .user-dropdown a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background 0.3s;
+        }
+        
+        .user-dropdown a:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .user-menu:hover .user-dropdown {
+            display: block;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        
+        .nav-tab.active {
+            background: #2575fc;
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: #f0f0f0;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #2575fc;
+        }
+        
+        .search-container {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .search-btn {
+            padding: 10px 20px;
+            background: #2575fc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .action-btn {
+            padding: 5px 10px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .edit-btn {
+            background: #ffa502;
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .promote-btn {
+            background: #2ed573;
+            color: white;
+        }
+        
+        .change-dept-btn {
+            background: #3742fa;
+            color: white;
+        }
+        
+        .blacklist-btn {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .view-btn {
+            background: #1e90ff;
+            color: white;
+        }
+        
+        .reward-btn {
+            background: #ff9f43;
+            color: white;
+        }
+        
+        .intern-member {
+            background-color: #fff9e6;
+        }
+        
+        .intern-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #ffd700;
+            color: #333;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        .form-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .form-field {
+            flex: 1;
+            min-width: 200px;
+            margin-right: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .form-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-field input, .form-field select, .form-field textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        
+        .notice-list {
+            list-style: none;
+        }
+        
+        .notice-item {
+            padding: 15px;
+            border-left: 4px solid #2575fc;
+            background: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .notice-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2575fc;
+        }
+        
+        .notice-meta {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .notice-content {
+            line-height: 1.6;
+        }
+        
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2575fc;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .department-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .department-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .department-item h3 {
+            margin-bottom: 10px;
+            color: #2575fc;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 5px;
+        }
+        
+        .department-manage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background: white;
+        }
+        
+        .department-info {
+            flex: 1;
+        }
+        
+        .department-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: #2575fc;
+        }
+        
+        .department-members {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .department-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .data-management {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .attendance-stats {
+            margin-top: 20px;
+        }
+        
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .attendance-table th, .attendance-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .attendance-table th {
+            background-color: #f8f9fa;
+        }
+        
+        .permission-restricted {
+            padding: 20px;
+            text-align: center;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .multi-action-bar {
+            display: none;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .selected-count {
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .candidate-member {
+            background-color: #e6f7ff;
+        }
+        
+        .intro-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .intro-title {
+            color: #2575fc;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .dept-attendance-window {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .dept-attendance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dept-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2575fc;
+        }
+        
+        .dept-total {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .data-status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .rewarded-member {
+            background-color: #e6ffe6;
+        }
+        
+        .reward-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #2ed573;
+            color: white;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .form-field {
+                flex: 100%;
+                margin-right: 0;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            .department-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .department-manage-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .department-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .multi-action-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="login-page" class="login-container">
+        <div class="login-form">
+            <h2>袂花学校学生会管理系统</h2>
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" placeholder="请输入密码">
+            </div>
+            <button id="login-btn" class="btn">登录</button>
+        </div>
+    </div>
+
+    <!-- 主界面 -->
+    <div id="main-page" style="display: none;">
+        <!-- 顶部导航 -->
+        <div class="header">
+            <div class="container header-content">
+                <div class="logo">袂花学校学生会管理系统</div>
+                <div class="user-info">
+                    <div class="user-menu">
+                        <span id="current-user">管理员，你好！</span>
+                        <div class="user-dropdown">
+                            <a href="#" id="switch-account-btn">切换账号</a>
+                            <a href="#" id="settings-btn">其他设置</a>
+                            <a href="#" id="logout-btn">退出登录</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- 导航选项卡 -->
+            <div class="nav-tabs">
+                <div class="nav-tab active" data-tab="dashboard">数据概览</div>
+                <div class="nav-tab" data-tab="members">正式成员管理</div>
+                <div class="nav-tab" data-tab="interns">实习期成员</div>
+                <div class="nav-tab" data-tab="candidates">预选团员</div>
+                <div class="nav-tab" data-tab="departments">部门分配</div>
+                <div class="nav-tab" data-tab="department-manage">部门管理</div>
+                <div class="nav-tab" data-tab="blacklist">黑名单</div>
+                <div class="nav-tab" data-tab="notices">通知栏</div>
+                <div class="nav-tab" data-tab="attendance">考勤管理</div>
+                <div class="nav-tab" data-tab="rewards">奖励情况</div>
+            </div>
+
+            <!-- 数据概览 -->
+            <div id="dashboard" class="tab-content active">
+                <h2 class="section-title">数据概览</h2>
+                
+                <!-- 学生会简介 -->
+                <div class="intro-container">
+                    <h3 class="intro-title">袂花学校学生会简介</h3>
+                    <p>袂花学校学生会是一个年轻的富有活力的组织，同时是一个自主管理的优秀学生会组织。以后将在各部长、副部长带领下，学生会结构逐步合理、制度逐步完善，规模逐步扩大，成为袂花学校一道亮丽的风景线。</p>
+                    <p>在这里希望每一位学生会干部本着"加入我们，服务他人"的宗旨，"律人先律己，三思而后行"的会训，"公平、公正、公开"的工作理念，为学校管理做出自己的贡献，在学习、生活和工作中，起到模范带头作用。</p>
+                    <p>在学校除了紧张的学习外，还组织同学开展学习、科技、文体、艺术等多方面的活动，丰富了校园文化生活，推动了我校素质教育的步伐，同时弥补了学生在校的课外生活，促进了学生全面发展。</p>
+                    <p><strong>机构组成：</strong>学生会设置了学生会主席、副主席和宣传部、卫生部、文艺部、体育部、学习部、人事部、纪检部等部门。</p>
+                    <p>加入学生会可以锻炼自己各方面能力，增强自我约束力，创造自身价值，增强为同学为社会服务的意识，是自己成为更加优秀完美的中学生。</p>
+                    <p>学生会是相亲相爱的一家人，我们欢迎您的加入。</p>
+                </div>
+                
+                <!-- 统计卡片 -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-label">总成员数</div>
+                        <div class="stat-value" id="total-members">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">实习期成员</div>
+                        <div class="stat-value" id="total-interns">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">预选团员</div>
+                        <div class="stat-value" id="total-candidates">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">部门数量</div>
+                        <div class="stat-value" id="total-departments">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">黑名单成员</div>
+                        <div class="stat-value" id="total-blacklist">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">奖励成员</div>
+                        <div class="stat-value" id="total-rewards">0</div>
+                    </div>
+                </div>
+                
+                <!-- 实习期成员转正提醒 -->
+                <div class="form-container">
+                    <h3>实习期成员转正提醒</h3>
+                    <div class="table-container">
+                        <table id="intern-promotion-table">
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>部门</th>
+                                    <th>实习开始日期</th>
+                                    <th>实习时长</th>
+                                    <th>考核状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="intern-promotion-list">
+                                <!-- 实习期成员数据将通过JavaScript动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 数据管理 -->
+                <div class="data-management">
+                    <h3>数据管理</h3>
+                    <p>系统数据已自动保存到浏览器本地存储中，关闭页面后数据不会丢失。</p>
+                    <div style="margin-top: 15px;">
+                        <button id="export-data-btn" class="btn" style="width: auto; display: inline-block; margin-right: 10px;">导出数据</button>
+                        <button id="import-data-btn" class="btn" style="width: auto; display: inline-block; margin-right: 10px;">导入数据</button>
+                        <button id="reset-data-btn" class="btn" style="width: auto; display: inline-block; background: #ff4757;">重置数据</button>
+                    </div>
+                    <input type="file" id="import-file" style="display: none;" accept=".json">
+                </div>
+            </div>
+
+            <!-- 正式成员管理 -->
+            <div id="members" class="tab-content">
+                <h2 class="section-title">正式成员管理</h2>
+                
+                <!-- 多选操作栏 -->
+                <div class="multi-action-bar" id="members-multi-action">
+                    <div class="selected-count">已选择 <span id="members-selected-count">0</span> 个成员</div>
+                    <div>
+                        <button class="action-btn blacklist-btn" id="members-batch-blacklist">批量加入黑名单</button>
+                        <button class="action-btn reward-btn" id="members-batch-reward">批量加入奖励</button>
+                        <button class="action-btn delete-btn" id="members-batch-delete">批量删除</button>
+                        <button class="action-btn" id="members-batch-cancel" style="background: #6c757d; color: white;">取消选择</button>
+                    </div>
+                </div>
+                
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input type="text" id="member-search" class="search-input" placeholder="搜索成员姓名、班别或部门...">
+                    <button id="member-search-btn" class="search-btn">搜索</button>
+                    <button id="member-reset-search" class="search-btn" style="background: #6c757d;">重置</button>
+                </div>
+                
+                <!-- 添加成员表单 -->
+                <div class="form-container">
+                    <h3>添加新成员</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="member-name" class="required">姓名</label>
+                            <input type="text" id="member-name" placeholder="请输入姓名">
+                        </div>
+                        <div class="form-field">
+                            <label for="member-grade" class="required">年级</label>
+                            <select id="member-grade">
+                                <option value="">请选择年级</option>
+                                <option value="七年级">七年级</option>
+                                <option value="八年级">八年级</option>
+                                <option value="九年级">九年级</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="member-class" class="required">班级</label>
+                            <select id="member-class">
+                                <option value="">请选择班级</option>
+                                <!-- 班级选项将通过JavaScript动态添加 -->
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="member-department" class="required">部门</label>
+                            <select id="member-department">
+                                <option value="">请选择部门</option>
+                                <!-- 部门选项将通过JavaScript动态添加 -->
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="member-position">职位</label>
+                            <input type="text" id="member-position" placeholder="请输入职位">
+                        </div>
+                        <div class="form-field">
+                            <label for="member-phone">联系电话</label>
+                            <input type="text" id="member-phone" placeholder="请输入联系电话">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="member-volunteer1">第一志愿部门</label>
+                            <select id="member-volunteer1">
+                                <option value="">请选择志愿部门</option>
+                                <!-- 部门选项将通过JavaScript动态添加 -->
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="member-volunteer2">第二志愿部门</label>
+                            <select id="member-volunteer2">
+                                <option value="">请选择志愿部门</option>
+                                <!-- 部门选项将通过JavaScript动态添加 -->
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="member-status">成员状态</label>
+                            <select id="member-status">
+                                <option value="正式">正式成员</option>
+                                <option value="实习">实习期成员</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row" id="intern-start-date-field" style="display: none;">
+                        <div class="form-field">
+                            <label for="intern-start-date">实习开始日期</label>
+                            <input type="date" id="intern-start-date">
+                        </div>
+                    </div>
+                    <button id="add-member-btn" class="btn">添加成员</button>
+                </div>
+
+                <!-- 成员列表 -->
+                <h3>成员列表</h3>
+                <div class="table-container">
+                    <table id="members-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="members-select-all"></th>
+                                <th>姓名</th>
+                                <th>班别</th>
+                                <th>部门</th>
+                                <th>职位</th>
+                                <th>考勤次数</th>
+                                <th>联系电话</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-list">
+                            <!-- 成员数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 实习期成员管理 -->
+            <div id="interns" class="tab-content">
+                <h2 class="section-title">实习期成员管理</h2>
+                
+                <!-- 多选操作栏 -->
+                <div class="multi-action-bar" id="interns-multi-action">
+                    <div class="selected-count">已选择 <span id="interns-selected-count">0</span> 个成员</div>
+                    <div>
+                        <button class="action-btn blacklist-btn" id="interns-batch-blacklist">批量加入黑名单</button>
+                        <button class="action-btn reward-btn" id="interns-batch-reward">批量加入奖励</button>
+                        <button class="action-btn delete-btn" id="interns-batch-delete">批量删除</button>
+                        <button class="action-btn" id="interns-batch-cancel" style="background: #6c757d; color: white;">取消选择</button>
+                    </div>
+                </div>
+                
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input type="text" id="intern-search" class="search-input" placeholder="搜索实习期成员姓名、班别或部门...">
+                    <button id="intern-search-btn" class="search-btn">搜索</button>
+                    <button id="intern-reset-search" class="search-btn" style="background: #6c757d;">重置</button>
+                </div>
+                
+                <!-- 实习期成员统计 -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-label">实习期成员总数</div>
+                        <div class="stat-value" id="intern-count">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">待考核成员</div>
+                        <div class="stat-value" id="pending-evaluation">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">本月可转正</div>
+                        <div class="stat-value" id="can-promote">0</div>
+                    </div>
+                </div>
+                
+                <!-- 实习期成员列表 -->
+                <h3>实习期成员列表</h3>
+                <div class="table-container">
+                    <table id="interns-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="interns-select-all"></th>
+                                <th>姓名</th>
+                                <th>班别</th>
+                                <th>部门</th>
+                                <th>实习开始日期</th>
+                                <th>实习时长(天)</th>
+                                <th>考核状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="interns-list">
+                            <!-- 实习期成员数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- 添加考核记录 -->
+                <div class="form-container">
+                    <h3>添加考核记录</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="evaluation-member">选择成员</label>
+                            <select id="evaluation-member">
+                                <option value="">请选择成员</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="evaluation-date">考核日期</label>
+                            <input type="date" id="evaluation-date">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="evaluation-score">考核分数(1-10)</label>
+                            <input type="number" id="evaluation-score" min="1" max="10" placeholder="请输入分数">
+                        </div>
+                        <div class="form-field">
+                            <label for="evaluation-result">考核结果</label>
+                            <select id="evaluation-result">
+                                <option value="优秀">优秀</option>
+                                <option value="良好">良好</option>
+                                <option value="合格">合格</option>
+                                <option value="不合格">不合格</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field" style="flex: 100%;">
+                            <label for="evaluation-notes">考核评语</label>
+                            <textarea id="evaluation-notes" rows="3" placeholder="请输入考核评语"></textarea>
+                        </div>
+                    </div>
+                    <button id="add-evaluation-btn" class="btn">添加考核记录</button>
+                </div>
+                
+                <!-- 考核记录 -->
+                <h3>考核记录</h3>
+                <div class="table-container">
+                    <table id="evaluation-table">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>考核日期</th>
+                                <th>考核分数</th>
+                                <th>考核结果</th>
+                                <th>考核评语</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="evaluation-list">
+                            <!-- 考核记录数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 预选团员 -->
+            <div id="candidates" class="tab-content">
+                <h2 class="section-title">预选团员管理</h2>
+                
+                <!-- 多选操作栏 -->
+                <div class="multi-action-bar" id="candidates-multi-action">
+                    <div class="selected-count">已选择 <span id="candidates-selected-count">0</span> 个成员</div>
+                    <div>
+                        <button class="action-btn blacklist-btn" id="candidates-batch-blacklist">批量加入黑名单</button>
+                        <button class="action-btn reward-btn" id="candidates-batch-reward">批量加入奖励</button>
+                        <button class="action-btn delete-btn" id="candidates-batch-delete">批量删除</button>
+                        <button class="action-btn" id="candidates-batch-cancel" style="background: #6c757d; color: white;">取消选择</button>
+                    </div>
+                </div>
+                
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input type="text" id="candidate-search" class="search-input" placeholder="搜索预选团员姓名、班别或部门...">
+                    <button id="candidate-search-btn" class="search-btn">搜索</button>
+                    <button id="candidate-reset-search" class="search-btn" style="background: #6c757d;">重置</button>
+                </div>
+                
+                <!-- 添加预选团员 -->
+                <div class="form-container">
+                    <h3>添加预选团员</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="candidate-member">选择成员</label>
+                            <select id="candidate-member">
+                                <option value="">请选择成员</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="add-candidate-btn" class="btn">添加为预选团员</button>
+                </div>
+                
+                <!-- 预选团员列表 -->
+                <h3>预选团员列表</h3>
+                <div class="table-container">
+                    <table id="candidates-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="candidates-select-all"></th>
+                                <th>姓名</th>
+                                <th>班别</th>
+                                <th>部门</th>
+                                <th>职位</th>
+                                <th>考勤次数</th>
+                                <th>联系电话</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidates-list">
+                            <!-- 预选团员数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 部门分配 -->
+            <div id="departments" class="tab-content">
+                <h2 class="section-title">部门分配</h2>
+                
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input type="text" id="department-search" class="search-input" placeholder="搜索部门名称或成员...">
+                    <button id="department-search-btn" class="search-btn">搜索</button>
+                    <button id="department-reset-search" class="search-btn" style="background: #6c757d;">重置</button>
+                </div>
+                
+                <!-- 部门分配操作 -->
+                <div class="form-container">
+                    <h3>部门分配操作</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="assign-member">选择成员</label>
+                            <select id="assign-member">
+                                <option value="">请选择成员</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="assign-department">分配部门</label>
+                            <select id="assign-department">
+                                <option value="">请选择部门</option>
+                                <!-- 部门选项将通过JavaScript动态添加 -->
+                            </select>
+                        </div>
+                    </div>
+                    <button id="assign-dept-btn" class="btn">分配部门</button>
+                </div>
+                
+                <!-- 部门列表 -->
+                <h3>部门列表</h3>
+                <div class="department-list" id="department-list-container">
+                    <!-- 部门列表将通过JavaScript动态添加 -->
+                </div>
+            </div>
+
+            <!-- 部门管理 -->
+            <div id="department-manage" class="tab-content">
+                <h2 class="section-title">部门管理</h2>
+                
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input type="text" id="department-manage-search" class="search-input" placeholder="搜索部门名称...">
+                    <button id="department-manage-search-btn" class="search-btn">搜索</button>
+                    <button id="department-manage-reset-search" class="search-btn" style="background: #6c757d;">重置</button>
+                </div>
+                
+                <!-- 添加部门表单 -->
+                <div class="form-container">
+                    <h3>添加新部门</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="new-department-name" class="required">部门名称</label>
+                            <input type="text" id="new-department-name" placeholder="请输入部门名称">
+                        </div>
+                        <div class="form-field">
+                            <label for="new-department-description">部门描述</label>
+                            <input type="text" id="new-department-description" placeholder="请输入部门描述">
+                        </div>
+                    </div>
+                    <button id="add-department-btn" class="btn">添加部门</button>
+                </div>
+                
+                <!-- 部门列表 -->
+                <h3>部门列表</h3>
+                <div id="department-manage-list">
+                    <!-- 部门管理列表将通过JavaScript动态添加 -->
+                </div>
+            </div>
+
+            <!-- 黑名单 -->
+            <div id="blacklist" class="tab-content">
+                <h2 class="section-title">黑名单管理</h2>
+                
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input type="text" id="blacklist-search" class="search-input" placeholder="搜索黑名单成员姓名或班别...">
+                    <button id="blacklist-search-btn" class="search-btn">搜索</button>
+                    <button id="blacklist-reset-search" class="search-btn" style="background: #6c757d;">重置</button>
+                </div>
+                
+                <!-- 添加黑名单表单 -->
+                <div class="form-container">
+                    <h3>添加黑名单成员</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="blacklist-member">选择成员</label>
+                            <select id="blacklist-member">
+                                <option value="">请选择成员</option>
+                                <!-- 成员选项将通过JavaScript动态添加 -->
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="blacklist-reason">原因</label>
+                            <input type="text" id="blacklist-reason" placeholder="请输入原因">
+                        </div>
+                    </div>
+                    <button id="add-blacklist-btn" class="btn">添加到黑名单</button>
+                </div>
+
+                <!-- 黑名单列表 -->
+                <h3>黑名单列表</h3>
+                <div class="table-container">
+                    <table id="blacklist-table">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>班别</th>
+                                <th>部门</th>
+                                <th>原因</th>
+                                <th>添加日期</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blacklist-list">
+                            <!-- 黑名单数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 通知栏 -->
+            <div id="notices" class="tab-content">
+                <h2 class="section-title">通知栏</h2>
+                
+                <!-- 发布通知表单 -->
+                <div class="form-container">
+                    <h3>发布新通知</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="notice-title">通知标题</label>
+                            <input type="text" id="notice-title" placeholder="请输入通知标题">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field" style="flex: 100%;">
+                            <label for="notice-content">通知内容</label>
+                            <textarea id="notice-content" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;" placeholder="请输入通知内容"></textarea>
+                        </div>
+                    </div>
+                    <button id="add-notice-btn" class="btn">发布通知</button>
+                </div>
+
+                <!-- 通知列表 -->
+                <h3>通知列表</h3>
+                <ul class="notice-list" id="notice-list">
+                    <!-- 通知数据将通过JavaScript动态添加 -->
+                </ul>
+            </div>
+
+            <!-- 考勤管理 -->
+            <div id="attendance" class="tab-content">
+                <h2 class="section-title">考勤管理</h2>
+                
+                <!-- 权限限制提示 -->
+                <div id="attendance-permission-restricted" class="permission-restricted" style="display: none;">
+                    <h3>权限不足</h3>
+                    <p>您没有权限访问考勤管理功能，只有管理员和考勤员可以进行考勤操作。</p>
+                </div>
+                
+                <!-- 考勤输入表单 -->
+                <div class="form-container" id="attendance-form-container">
+                    <h3>考勤记录输入</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="attendance-member">选择成员</label>
+                            <select id="attendance-member">
+                                <option value="">请选择成员</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="attendance-count">考勤次数</label>
+                            <input type="number" id="attendance-count" min="1" max="10" placeholder="请输入考勤次数">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>考勤人员</label>
+                            <input type="text" id="attendance-recorder" readonly style="background-color: #f0f0f0;">
+                        </div>
+                    </div>
+                    <button id="add-attendance-btn" class="btn">记录考勤</button>
+                </div>
+
+                <!-- 多选操作栏 -->
+                <div class="multi-action-bar" id="attendance-multi-action">
+                    <div class="selected-count">已选择 <span id="attendance-selected-count">0</span> 个成员</div>
+                    <div>
+                        <button class="action-btn reward-btn" id="attendance-batch-reward">批量加入奖励</button>
+                        <button class="action-btn" id="attendance-batch-cancel" style="background: #6c757d; color: white;">取消选择</button>
+                    </div>
+                </div>
+                
+                <!-- 部门考勤窗口 -->
+                <h3>部门考勤统计</h3>
+                <div id="department-attendance-windows">
+                    <!-- 部门考勤窗口将通过JavaScript动态添加 -->
+                </div>
+            </div>
+
+            <!-- 奖励情况 -->
+            <div id="rewards" class="tab-content">
+                <h2 class="section-title">奖励情况管理</h2>
+                
+                <!-- 多选操作栏 -->
+                <div class="multi-action-bar" id="rewards-multi-action">
+                    <div class="selected-count">已选择 <span id="rewards-selected-count">0</span> 个成员</div>
+                    <div>
+                        <button class="action-btn delete-btn" id="rewards-batch-delete">批量删除</button>
+                        <button class="action-btn" id="rewards-batch-cancel" style="background: #6c757d; color: white;">取消选择</button>
+                    </div>
+                </div>
+                
+                <!-- 搜索框 -->
+                <div class="search-container">
+                    <input type="text" id="reward-search" class="search-input" placeholder="搜索奖励成员姓名、班别或部门...">
+                    <button id="reward-search-btn" class="search-btn">搜索</button>
+                    <button id="reward-reset-search" class="search-btn" style="background: #6c757d;">重置</button>
+                </div>
+                
+                <!-- 添加奖励表单 -->
+                <div class="form-container">
+                    <h3>添加奖励成员</h3>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="reward-member">选择成员</label>
+                            <select id="reward-member">
+                                <option value="">请选择成员</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="reward-reason">奖励原因</label>
+                            <input type="text" id="reward-reason" placeholder="请输入奖励原因">
+                        </div>
+                    </div>
+                    <button id="add-reward-btn" class="btn">添加到奖励</button>
+                </div>
+
+                <!-- 导出奖励数据 -->
+                <div style="margin-bottom: 20px;">
+                    <button id="export-rewards-btn" class="btn" style="width: auto; display: inline-block; background: #2ed573;">导出奖励数据到Excel</button>
+                </div>
+
+                <!-- 奖励列表 -->
+                <h3>奖励列表</h3>
+                <div class="table-container">
+                    <table id="rewards-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="rewards-select-all"></th>
+                                <th>姓名</th>
+                                <th>班别</th>
+                                <th>部门</th>
+                                <th>职位</th>
+                                <th>奖励原因</th>
+                                <th>添加日期</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rewards-list">
+                            <!-- 奖励数据将通过JavaScript动态添加 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 查看成员信息模态框 -->
+    <div id="view-member-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">查看成员信息</div>
+                <button class="close-btn" id="close-view-modal">&times;</button>
+            </div>
+            <div id="member-info-content">
+                <!-- 成员信息将通过JavaScript动态添加 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑成员信息模态框 -->
+    <div id="edit-member-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">编辑成员信息</div>
+                <button class="close-btn" id="close-edit-modal">&times;</button>
+            </div>
+            <div class="form-container">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="edit-member-name" class="required">姓名</label>
+                        <input type="text" id="edit-member-name">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-member-grade" class="required">年级</label>
+                        <select id="edit-member-grade">
+                            <option value="">请选择年级</option>
+                            <option value="七年级">七年级</option>
+                            <option value="八年级">八年级</option>
+                            <option value="九年级">九年级</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-member-class" class="required">班级</label>
+                        <select id="edit-member-class">
+                            <option value="">请选择班级</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="edit-member-department" class="required">部门</label>
+                        <select id="edit-member-department">
+                            <option value="">请选择部门</option>
+                        <!-- 部门选项将通过JavaScript动态添加 -->
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-member-position">职位</label>
+                        <input type="text" id="edit-member-position">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-member-phone">联系电话</label>
+                        <input type="text" id="edit-member-phone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="edit-member-volunteer1">第一志愿部门</label>
+                        <select id="edit-member-volunteer1">
+                            <option value="">请选择志愿部门</option>
+                            <!-- 部门选项将通过JavaScript动态添加 -->
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-member-volunteer2">第二志愿部门</label>
+                        <select id="edit-member-volunteer2">
+                            <option value="">请选择志愿部门</option>
+                            <!-- 部门选项将通过JavaScript动态添加 -->
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-member-attendance">考勤次数</label>
+                        <input type="number" id="edit-member-attendance" min="0">
+                    </div>
+                </div>
+                <button id="save-member-btn" class="btn">保存修改</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 预置账户信息 - 统一密码为 MHXXXSH
+        const users = [
+            { username: 'admin', password: 'MHXXXSH', role: '管理员' },
+            { username: 'bz01', password: 'MHXXXSH', role: '部长' },
+            { username: 'bz02', password: 'MHXXXSH', role: '部长' },
+            { username: 'bz03', password: 'MHXXXSH', role: '部长' },
+            { username: 'kq01', password: 'MHXXXSH', role: '考勤员' },
+            { username: 'kq02', password: 'MHXXXSH', role: '考勤员' },
+            { username: 'kq03', password: 'MHXXXSH', role: '考勤员' },
+            { username: 'kq04', password: 'MHXXXSH', role: '考勤员' },
+            { username: 'kq05', password: 'MHXXXSH', role: '考勤员' },
+            { username: 'kq06', password: 'MHXXXSH', role: '考勤员' }
+        ];
+
+        // 数据存储键名
+        const STORAGE_KEYS = {
+            MEMBERS: 'student_union_members',
+            DEPARTMENTS: 'student_union_departments',
+            BLACKLIST: 'student_union_blacklist',
+            NOTICES: 'student_union_notices',
+            EVALUATIONS: 'student_union_evaluations',
+            ATTENDANCE: 'student_union_attendance',
+            CANDIDATES: 'student_union_candidates',
+            REWARDS: 'student_union_rewards',
+            LAST_SAVE_TIME: 'student_union_last_save_time'
+        };
+
+        // 从本地存储加载数据
+        function loadDataFromStorage() {
+            console.log('正在从本地存储加载数据...');
+            
+            // 初始部门数据
+            let departments = [
+                { id: 1, name: '主席团', description: '学生会最高决策机构', memberCount: 0 },
+                { id: 2, name: '学习部', description: '负责学术活动和学风建设', memberCount: 0 },
+                { id: 3, name: '文艺部', description: '负责文艺活动和校园文化建设', memberCount: 0 },
+                { id: 4, name: '体育部', description: '负责体育活动和健康促进', memberCount: 0 },
+                { id: 5, name: '宣传部', description: '负责宣传工作和信息发布', memberCount: 0 },
+                { id: 6, name: '卫生部', description: '负责卫生检查和环境维护', memberCount: 0 },
+                { id: 7, name: '人事部', description: '负责人员管理和考核', memberCount: 0 },
+                { id: 8, name: '纪检部', description: '负责纪律检查和监督', memberCount: 0 }
+            ];
+
+            // 初始成员数据
+            let members = [
+                { id: 1, name: '张伟', grade: '九年级', class: '1班', department: '主席团', position: '主席', phone: '13800138001', status: '正式', attendanceCount: 0, volunteer1: '', volunteer2: '' },
+                { id: 2, name: '刘欣', grade: '八年级', class: '3班', department: '学习部', position: '部长', phone: '13800138002', status: '正式', attendanceCount: 0, volunteer1: '', volunteer2: '' },
+                { id: 3, name: '王丽', grade: '八年级', class: '2班', department: '文艺部', position: '部长', phone: '13800138003', status: '正式', attendanceCount: 0, volunteer1: '', volunteer2: '' },
+                { id: 4, name: '赵敏', grade: '八年级', class: '4班', department: '体育部', position: '部长', phone: '13800138004', status: '正式', attendanceCount: 0, volunteer1: '', volunteer2: '' },
+                { id: 5, name: '陈浩', grade: '八年级', class: '1班', department: '宣传部', position: '部长', phone: '13800138005', status: '正式', attendanceCount: 0, volunteer1: '', volunteer2: '' },
+                { id: 6, name: '孙悦', grade: '八年级', class: '5班', department: '卫生部', position: '部长', phone: '13800138006', status: '正式', attendanceCount: 0, volunteer1: '', volunteer2: '' },
+                { id: 7, name: '李明', grade: '七年级', class: '1班', department: '学习部', position: '干事', phone: '13800138007', status: '实习', internStartDate: '2023-09-01', volunteer1: '学习部', volunteer2: '文艺部' },
+                { id: 8, name: '王芳', grade: '七年级', class: '2班', department: '文艺部', position: '干事', phone: '13800138008', status: '实习', internStartDate: '2023-09-10', volunteer1: '文艺部', volunteer2: '体育部' },
+                { id: 9, name: '张强', grade: '七年级', class: '3班', department: '体育部', position: '干事', phone: '13800138009', status: '实习', internStartDate: '2023-09-15', volunteer1: '体育部', volunteer2: '学习部' }
+            ];
+
+            let blacklist = [
+                { id: 1, name: '周涛', grade: '九年级', class: '2班', reason: '多次无故缺席会议', date: '2023-09-15' },
+                { id: 2, name: '吴磊', grade: '八年级', class: '6班', reason: '违反学生会纪律', date: '2023-10-20' }
+            ];
+
+            let notices = [
+                { id: 1, title: '关于召开全体会议的通知', content: '本周五下午2点，在学生会办公室召开全体会议，请各位成员准时参加。', date: '2023-11-01', publisher: '主席团' },
+                { id: 2, title: '迎新晚会志愿者招募', content: '迎新晚会需要招募志愿者10名，有意者请到文艺部报名。', date: '2023-10-28', publisher: '文艺部' },
+                { id: 3, title: '学习部学术讲座通知', content: '学习部将于下周三举办学术讲座，主题为"人工智能前沿"，欢迎各位同学参加。', date: '2023-10-25', publisher: '学习部' }
+            ];
+
+            // 考核记录数据
+            let evaluations = [
+                { id: 1, memberId: 7, date: '2023-10-01', score: 8, result: '良好', notes: '工作认真，积极参与部门活动' },
+                { id: 2, memberId: 8, date: '2023-10-05', score: 9, result: '优秀', notes: '表现突出，组织能力强' },
+                { id: 3, memberId: 9, date: '2023-10-10', score: 7, result: '合格', notes: '工作态度良好，但需要提高主动性' }
+            ];
+
+            // 考勤记录数据
+            let attendanceRecords = [
+                { id: 1, memberId: 1, date: '2023-11-01', count: 1 },
+                { id: 2, memberId: 2, date: '2023-11-01', count: 1 },
+                { id: 3, memberId: 3, date: '2023-11-01', count: 1 }
+            ];
+
+            // 预选团员数据
+            let candidates = [
+                { id: 1, name: '林小雨', grade: '七年级', class: '4班', department: '学习部', position: '干事', phone: '13800138010', status: '正式', attendanceCount: 0, volunteer1: '学习部', volunteer2: '文艺部' },
+                { id: 2, name: '陈小华', grade: '七年级', class: '5班', department: '文艺部', position: '干事', phone: '13800138011', status: '正式', attendanceCount: 0, volunteer1: '文艺部', volunteer2: '体育部' }
+            ];
+
+            // 奖励数据
+            let rewards = [
+                { id: 1, memberId: 1, name: '张伟', grade: '九年级', class: '1班', department: '主席团', position: '主席', reason: '优秀组织能力', date: '2023-11-01' },
+                { id: 2, memberId: 2, name: '刘欣', grade: '八年级', class: '3班', department: '学习部', position: '部长', reason: '学术活动组织出色', date: '2023-11-05' }
+            ];
+
+            // 尝试从本地存储加载数据
+            try {
+                const storedMembers = localStorage.getItem(STORAGE_KEYS.MEMBERS);
+                const storedDepartments = localStorage.getItem(STORAGE_KEYS.DEPARTMENTS);
+                const storedBlacklist = localStorage.getItem(STORAGE_KEYS.BLACKLIST);
+                const storedNotices = localStorage.getItem(STORAGE_KEYS.NOTICES);
+                const storedEvaluations = localStorage.getItem(STORAGE_KEYS.EVALUATIONS);
+                const storedAttendance = localStorage.getItem(STORAGE_KEYS.ATTENDANCE);
+                const storedCandidates = localStorage.getItem(STORAGE_KEYS.CANDIDATES);
+                const storedRewards = localStorage.getItem(STORAGE_KEYS.REWARDS);
+
+                console.log('从本地存储读取数据:', {
+                    members: storedMembers ? JSON.parse(storedMembers).length : 0,
+                    departments: storedDepartments ? JSON.parse(storedDepartments).length : 0,
+                    blacklist: storedBlacklist ? JSON.parse(storedBlacklist).length : 0,
+                    notices: storedNotices ? JSON.parse(storedNotices).length : 0,
+                    evaluations: storedEvaluations ? JSON.parse(storedEvaluations).length : 0,
+                    attendance: storedAttendance ? JSON.parse(storedAttendance).length : 0,
+                    candidates: storedCandidates ? JSON.parse(storedCandidates).length : 0,
+                    rewards: storedRewards ? JSON.parse(storedRewards).length : 0
+                });
+
+                // 如果本地存储中有数据，则使用存储的数据
+                if (storedMembers) {
+                    members = JSON.parse(storedMembers);
+                    // 确保每个成员都有必要的字段
+                    members.forEach(member => {
+                        if (member.attendanceCount === undefined) {
+                            member.attendanceCount = 0;
+                        }
+                        if (member.volunteer1 === undefined) {
+                            member.volunteer1 = '';
+                        }
+                        if (member.volunteer2 === undefined) {
+                            member.volunteer2 = '';
+                        }
+                    });
+                }
+                
+                if (storedDepartments) {
+                    departments = JSON.parse(storedDepartments);
+                }
+                
+                if (storedBlacklist) {
+                    blacklist = JSON.parse(storedBlacklist);
+                }
+                
+                if (storedNotices) {
+                    notices = JSON.parse(storedNotices);
+                }
+                
+                if (storedEvaluations) {
+                    evaluations = JSON.parse(storedEvaluations);
+                }
+                
+                if (storedAttendance) {
+                    attendanceRecords = JSON.parse(storedAttendance);
+                }
+                
+                if (storedCandidates) {
+                    candidates = JSON.parse(storedCandidates);
+                }
+                
+                if (storedRewards) {
+                    rewards = JSON.parse(storedRewards);
+                }
+                
+                console.log('数据加载成功');
+            } catch (error) {
+                console.error('从本地存储加载数据时出错:', error);
+                alert('加载数据时出错，将使用默认数据。错误详情: ' + error.message);
+            }
+
+            return {
+                members,
+                departments,
+                blacklist,
+                notices,
+                evaluations,
+                attendanceRecords,
+                candidates,
+                rewards
+            };
+        }
+
+        // 保存数据到本地存储
+        function saveDataToStorage(data) {
+            try {
+                console.log('正在保存数据到本地存储...');
+                
+                localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(data.members));
+                localStorage.setItem(STORAGE_KEYS.DEPARTMENTS, JSON.stringify(data.departments));
+                localStorage.setItem(STORAGE_KEYS.BLACKLIST, JSON.stringify(data.blacklist));
+                localStorage.setItem(STORAGE_KEYS.NOTICES, JSON.stringify(data.notices));
+                localStorage.setItem(STORAGE_KEYS.EVALUATIONS, JSON.stringify(data.evaluations));
+                localStorage.setItem(STORAGE_KEYS.ATTENDANCE, JSON.stringify(data.attendanceRecords));
+                localStorage.setItem(STORAGE_KEYS.CANDIDATES, JSON.stringify(data.candidates));
+                localStorage.setItem(STORAGE_KEYS.REWARDS, JSON.stringify(data.rewards));
+                
+                // 保存最后保存时间
+                const now = new Date();
+                const saveTime = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+                localStorage.setItem(STORAGE_KEYS.LAST_SAVE_TIME, saveTime);
+                
+                console.log('数据保存成功');
+                
+                return true;
+            } catch (error) {
+                console.error('保存数据到本地存储时出错:', error);
+                return false;
+            }
+        }
+
+        // 初始数据
+        let data = loadDataFromStorage();
+        let members = data.members;
+        let departments = data.departments;
+        let blacklist = data.blacklist;
+        let notices = data.notices;
+        let evaluations = data.evaluations;
+        let attendanceRecords = data.attendanceRecords;
+        let candidates = data.candidates;
+        let rewards = data.rewards;
+
+        // 当前登录用户
+        let currentUser = null;
+
+        // 搜索状态
+        let searchState = {
+            members: '',
+            interns: '',
+            candidates: '',
+            departments: '',
+            departmentManage: '',
+            blacklist: '',
+            rewards: ''
+        };
+
+        // 多选状态
+        let selectedMembers = {
+            members: [],
+            interns: [],
+            candidates: [],
+            attendance: [],
+            rewards: []
+        };
+
+        // 当前编辑的成员ID
+        let currentEditMemberId = null;
+
+        // DOM 元素
+        const loginPage = document.getElementById('login-page');
+        const mainPage = document.getElementById('main-page');
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const currentUserSpan = document.getElementById('current-user');
+
+        // 模态框元素
+        const viewMemberModal = document.getElementById('view-member-modal');
+        const editMemberModal = document.getElementById('edit-member-modal');
+        const closeViewModal = document.getElementById('close-view-modal');
+        const closeEditModal = document.getElementById('close-edit-modal');
+        const saveMemberBtn = document.getElementById('save-member-btn');
+
+        // 登录功能
+        loginBtn.addEventListener('click', login);
+        
+        function login() {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (!username || !password) {
+                alert('请输入用户名和密码！');
+                return;
+            }
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                currentUserSpan.textContent = `${user.role}，你好！`;
+                loginPage.style.display = 'none';
+                mainPage.style.display = 'block';
+                
+                renderAllData();
+                
+                // 根据用户角色限制功能
+                restrictAccessByRole();
+            } else {
+                alert('用户名或密码错误！');
+            }
+        }
+
+        // 根据用户角色限制功能
+        function restrictAccessByRole() {
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            // 考勤员只能访问考勤管理页面
+            if (currentUser.role.includes('考勤员')) {
+                navTabs.forEach(tab => {
+                    const tabId = tab.getAttribute('data-tab');
+                    if (tabId !== 'attendance') {
+                        tab.style.display = 'none';
+                    }
+                });
+                
+                // 激活考勤管理页面
+                navTabs.forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                document.querySelector('[data-tab="attendance"]').classList.add('active');
+                document.getElementById('attendance').classList.add('active');
+            } else {
+                // 显示所有标签页
+                navTabs.forEach(tab => {
+                    tab.style.display = 'flex';
+                });
+            }
+            
+            // 设置考勤人员显示
+            document.getElementById('attendance-recorder').value = currentUser.role;
+        }
+
+        // 退出登录功能
+        logoutBtn.addEventListener('click', function() {
+            // 退出前保存数据
+            saveDataToStorage({
+                members,
+                departments,
+                blacklist,
+                notices,
+                evaluations,
+                attendanceRecords,
+                candidates,
+                rewards
+            });
+            
+            currentUser = null;
+            usernameInput.value = '';
+            passwordInput.value = '';
+            mainPage.style.display = 'none';
+            loginPage.style.display = 'flex';
+        });
+
+        // 渲染所有数据
+        function renderAllData() {
+            updateDepartmentStats();
+            renderDashboard();
+            renderMembers();
+            renderInterns();
+            renderCandidates();
+            renderDepartments();
+            renderDepartmentManage();
+            renderBlacklist();
+            renderNotices();
+            renderAttendance();
+            renderRewards();
+            
+            // 保存数据到本地存储
+            saveDataToStorage({
+                members,
+                departments,
+                blacklist,
+                notices,
+                evaluations,
+                attendanceRecords,
+                candidates,
+                rewards
+            });
+        }
+
+        // 更新部门统计
+        function updateDepartmentStats() {
+            departments.forEach(dept => {
+                dept.memberCount = members.filter(m => m.department === dept.name).length;
+            });
+        }
+
+        // 渲染数据概览
+        function renderDashboard() {
+            // 更新统计卡片
+            document.getElementById('total-members').textContent = getUniqueMemberCount();
+            document.getElementById('total-interns').textContent = members.filter(m => m.status === '实习').length;
+            document.getElementById('total-candidates').textContent = candidates.length;
+            document.getElementById('total-departments').textContent = departments.length;
+            document.getElementById('total-blacklist').textContent = blacklist.length;
+            document.getElementById('total-rewards').textContent = rewards.length;
+            
+            // 渲染实习期成员转正提醒
+            renderInternPromotionTable();
+        }
+
+        // 计算不重复成员数（相同班级姓名只统计一次）
+        function getUniqueMemberCount() {
+            const uniqueMembers = new Set();
+            members.forEach(member => {
+                // 使用姓名+班级作为唯一标识
+                const key = `${member.name}-${member.grade}-${member.class}`;
+                uniqueMembers.add(key);
+            });
+            return uniqueMembers.size;
+        }
+
+        // 渲染实习期成员转正提醒表格
+        function renderInternPromotionTable() {
+            const internPromotionList = document.getElementById('intern-promotion-list');
+            internPromotionList.innerHTML = '';
+            
+            const internMembers = members.filter(m => m.status === '实习');
+            
+            internMembers.forEach(member => {
+                const startDate = new Date(member.internStartDate);
+                const today = new Date();
+                const diffTime = Math.abs(today - startDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                // 获取最近的考核记录
+                const memberEvaluations = evaluations.filter(e => e.memberId === member.id);
+                const latestEvaluation = memberEvaluations.length > 0 ? 
+                    memberEvaluations[memberEvaluations.length - 1] : null;
+                
+                const evaluationStatus = latestEvaluation ? latestEvaluation.result : '待考核';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${member.name}</td>
+                    <td>${member.department}</td>
+                    <td>${member.internStartDate}</td>
+                    <td>${diffDays}</td>
+                    <td>${evaluationStatus}</td>
+                    <td>
+                        ${diffDays >= 60 && evaluationStatus === '优秀' ? 
+                            `<button class="action-btn promote-btn" data-id="${member.id}">转正</button>` : 
+                            '<span style="color: #999;">未满足转正条件</span>'
+                        }
+                    </td>
+                `;
+                internPromotionList.appendChild(row);
+            });
+            
+            // 添加转正事件
+            document.querySelectorAll('#intern-promotion-list .promote-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    promoteMember(memberId);
+                });
+            });
+        }
+
+        // 渲染成员列表
+        function renderMembers() {
+            const membersList = document.getElementById('members-list');
+            membersList.innerHTML = '';
+            
+            // 更新部门下拉列表
+            const departmentSelect = document.getElementById('member-department');
+            const volunteer1Select = document.getElementById('member-volunteer1');
+            const volunteer2Select = document.getElementById('member-volunteer2');
+            
+            departmentSelect.innerHTML = '<option value="">请选择部门</option>';
+            volunteer1Select.innerHTML = '<option value="">请选择志愿部门</option>';
+            volunteer2Select.innerHTML = '<option value="">请选择志愿部门</option>';
+            
+            departments.forEach(dept => {
+                const option1 = document.createElement('option');
+                option1.value = dept.name;
+                option1.textContent = dept.name;
+                departmentSelect.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = dept.name;
+                option2.textContent = dept.name;
+                volunteer1Select.appendChild(option2);
+                
+                const option3 = document.createElement('option');
+                option3.value = dept.name;
+                option3.textContent = dept.name;
+                volunteer2Select.appendChild(option3);
+            });
+            
+            // 根据搜索条件过滤成员
+            let filteredMembers = members.filter(m => m.status === '正式');
+            if (searchState.members) {
+                const searchTerm = searchState.members.toLowerCase();
+                filteredMembers = filteredMembers.filter(member => 
+                    member.name.toLowerCase().includes(searchTerm) ||
+                    (member.grade && member.class && `${member.grade}${member.class}`.toLowerCase().includes(searchTerm)) ||
+                    member.department.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            filteredMembers.forEach(member => {
+                const row = document.createElement('tr');
+                if (selectedMembers.members.includes(member.id)) {
+                    row.style.backgroundColor = '#e6f7ff';
+                }
+                
+                row.innerHTML = `
+                    <td><input type="checkbox" class="member-checkbox" value="${member.id}" ${selectedMembers.members.includes(member.id) ? 'checked' : ''}></td>
+                    <td>${member.name}</td>
+                    <td>${member.grade}${member.class}</td>
+                    <td>${member.department}</td>
+                    <td>${member.position}</td>
+                    <td>${member.attendanceCount || 0}</td>
+                    <td>${member.phone}</td>
+                    <td>
+                        <button class="action-btn view-btn" data-id="${member.id}">查看信息</button>
+                        <button class="action-btn edit-btn" data-id="${member.id}">更改信息</button>
+                        <button class="action-btn change-dept-btn" data-id="${member.id}">更改部门</button>
+                        <button class="action-btn delete-btn" data-id="${member.id}">删除</button>
+                    </td>
+                `;
+                membersList.appendChild(row);
+            });
+            
+            // 添加查看成员信息事件
+            document.querySelectorAll('#members-list .view-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    viewMemberInfo(memberId);
+                });
+            });
+            
+            // 添加编辑成员信息事件
+            document.querySelectorAll('#members-list .edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    editMemberInfo(memberId);
+                });
+            });
+            
+            // 添加更改部门事件
+            document.querySelectorAll('#members-list .change-dept-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    changeMemberDepartment(memberId);
+                });
+            });
+            
+            // 添加删除成员事件
+            document.querySelectorAll('#members-list .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    deleteMember(memberId);
+                });
+            });
+            
+            // 添加多选事件
+            document.querySelectorAll('#members-list .member-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const memberId = parseInt(this.value);
+                    if (this.checked) {
+                        if (!selectedMembers.members.includes(memberId)) {
+                            selectedMembers.members.push(memberId);
+                        }
+                    } else {
+                        selectedMembers.members = selectedMembers.members.filter(id => id !== memberId);
+                    }
+                    updateMultiSelectUI('members');
+                });
+            });
+            
+            // 全选/取消全选
+            document.getElementById('members-select-all').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('#members-list .member-checkbox');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                    const memberId = parseInt(checkbox.value);
+                    if (this.checked) {
+                        if (!selectedMembers.members.includes(memberId)) {
+                            selectedMembers.members.push(memberId);
+                        }
+                    } else {
+                        selectedMembers.members = selectedMembers.members.filter(id => id !== memberId);
+                    }
+                });
+                updateMultiSelectUI('members');
+            });
+            
+            // 更新多选UI
+            updateMultiSelectUI('members');
+            
+            // 批量加入奖励功能
+            document.getElementById('members-batch-reward').addEventListener('click', function() {
+                if (selectedMembers.members.length === 0) {
+                    alert('请先选择要加入奖励的成员！');
+                    return;
+                }
+                
+                const reason = prompt('请输入奖励原因：');
+                if (!reason) {
+                    alert('请输入奖励原因！');
+                    return;
+                }
+                
+                batchAddToRewards(selectedMembers.members, reason);
+                resetMultiSelect('members');
+            });
+        }
+
+        // 查看成员信息
+        function viewMemberInfo(id) {
+            const member = members.find(m => m.id === id);
+            if (!member) return;
+            
+            const memberInfoContent = document.getElementById('member-info-content');
+            memberInfoContent.innerHTML = `
+                <div style="margin-bottom: 15px;">
+                    <strong>姓名:</strong> ${member.name}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>班别:</strong> ${member.grade}${member.class}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>部门:</strong> ${member.department}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>职位:</strong> ${member.position}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>联系电话:</strong> ${member.phone}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>考勤次数:</strong> ${member.attendanceCount || 0}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>第一志愿部门:</strong> ${member.volunteer1 || '未填写'}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>第二志愿部门:</strong> ${member.volunteer2 || '未填写'}
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong>状态:</strong> ${member.status}
+                </div>
+            `;
+            
+            viewMemberModal.style.display = 'flex';
+        }
+
+        // 编辑成员信息
+        function editMemberInfo(id) {
+            const member = members.find(m => m.id === id);
+            if (!member) return;
+            
+            currentEditMemberId = id;
+            
+            // 填充表单数据
+            document.getElementById('edit-member-name').value = member.name;
+            document.getElementById('edit-member-grade').value = member.grade;
+            document.getElementById('edit-member-class').value = member.class;
+            document.getElementById('edit-member-department').value = member.department;
+            document.getElementById('edit-member-position').value = member.position;
+            document.getElementById('edit-member-phone').value = member.phone;
+            document.getElementById('edit-member-volunteer1').value = member.volunteer1 || '';
+            document.getElementById('edit-member-volunteer2').value = member.volunteer2 || '';
+            document.getElementById('edit-member-attendance').value = member.attendanceCount || 0;
+            
+            // 更新班级选项
+            updateClassOptions('edit-member-class', member.grade);
+            
+            // 更新部门下拉列表
+            const editDepartmentSelect = document.getElementById('edit-member-department');
+            const editVolunteer1Select = document.getElementById('edit-member-volunteer1');
+            const editVolunteer2Select = document.getElementById('edit-member-volunteer2');
+            
+            editDepartmentSelect.innerHTML = '<option value="">请选择部门</option>';
+            editVolunteer1Select.innerHTML = '<option value="">请选择志愿部门</option>';
+            editVolunteer2Select.innerHTML = '<option value="">请选择志愿部门</option>';
+            
+            departments.forEach(dept => {
+                const option1 = document.createElement('option');
+                option1.value = dept.name;
+                option1.textContent = dept.name;
+                editDepartmentSelect.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = dept.name;
+                option2.textContent = dept.name;
+                editVolunteer1Select.appendChild(option2);
+                
+                const option3 = document.createElement('option');
+                option3.value = dept.name;
+                option3.textContent = dept.name;
+                editVolunteer2Select.appendChild(option3);
+            });
+            
+            // 设置当前值
+            editDepartmentSelect.value = member.department;
+            editVolunteer1Select.value = member.volunteer1 || '';
+            editVolunteer2Select.value = member.volunteer2 || '';
+            
+            editMemberModal.style.display = 'flex';
+        }
+
+        // 保存成员信息修改
+        saveMemberBtn.addEventListener('click', function() {
+            if (!currentEditMemberId) return;
+            
+            const member = members.find(m => m.id === currentEditMemberId);
+            if (!member) return;
+            
+            const name = document.getElementById('edit-member-name').value.trim();
+            const grade = document.getElementById('edit-member-grade').value;
+            const classVal = document.getElementById('edit-member-class').value;
+            const department = document.getElementById('edit-member-department').value;
+            const position = document.getElementById('edit-member-position').value.trim();
+            const phone = document.getElementById('edit-member-phone').value.trim();
+            const volunteer1 = document.getElementById('edit-member-volunteer1').value;
+            const volunteer2 = document.getElementById('edit-member-volunteer2').value;
+            const attendanceCount = parseInt(document.getElementById('edit-member-attendance').value) || 0;
+            
+            // 验证必填字段
+            if (!name || !grade || !classVal || !department) {
+                alert('请填写姓名、年级、班级和部门！');
+                return;
+            }
+            
+            // 更新成员信息
+            member.name = name;
+            member.grade = grade;
+            member.class = classVal;
+            member.department = department;
+            member.position = position || '干事';
+            member.phone = phone || '未填写';
+            member.volunteer1 = volunteer1 || '';
+            member.volunteer2 = volunteer2 || '';
+            member.attendanceCount = attendanceCount;
+            
+            renderAllData();
+            
+            // 关闭模态框
+            editMemberModal.style.display = 'none';
+            currentEditMemberId = null;
+            
+            alert('成员信息修改成功！');
+        });
+
+        // 删除成员
+        function deleteMember(id) {
+            if (confirm('确定要删除该成员吗？')) {
+                members = members.filter(m => m.id !== id);
+                // 同时删除相关的考核记录
+                evaluations = evaluations.filter(e => e.memberId !== id);
+                renderAllData();
+                alert('成员删除成功！');
+            }
+        }
+
+        // 渲染实习期成员管理页面
+        function renderInterns() {
+            // 更新实习期成员统计
+            const internMembers = members.filter(m => m.status === '实习');
+            document.getElementById('intern-count').textContent = internMembers.length;
+            
+            // 计算待考核成员（没有考核记录或最近30天内没有考核记录）
+            const today = new Date();
+            const thirtyDaysAgo = new Date(today.getTime() - (30 * 24 * 60 * 60 * 1000));
+            
+            const pendingEvaluationCount = internMembers.filter(member => {
+                const memberEvaluations = evaluations.filter(e => e.memberId === member.id);
+                if (memberEvaluations.length === 0) return true;
+                
+                const latestEvaluation = memberEvaluations[memberEvaluations.length - 1];
+                const evaluationDate = new Date(latestEvaluation.date);
+                return evaluationDate < thirtyDaysAgo;
+            }).length;
+            
+            document.getElementById('pending-evaluation').textContent = pendingEvaluationCount;
+            
+            // 计算本月可转正成员（实习满60天且最近考核为优秀）
+            const canPromoteCount = internMembers.filter(member => {
+                const startDate = new Date(member.internStartDate);
+                const diffTime = Math.abs(today - startDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays < 60) return false;
+                
+                const memberEvaluations = evaluations.filter(e => e.memberId === member.id);
+                if (memberEvaluations.length === 0) return false;
+                
+                const latestEvaluation = memberEvaluations[memberEvaluations.length - 1];
+                return latestEvaluation.result === '优秀';
+            }).length;
+            
+            document.getElementById('can-promote').textContent = canPromoteCount;
+            
+            // 渲染实习期成员列表
+            const internsList = document.getElementById('interns-list');
+            internsList.innerHTML = '';
+            
+            // 根据搜索条件过滤实习期成员
+            let filteredInterns = internMembers;
+            if (searchState.interns) {
+                const searchTerm = searchState.interns.toLowerCase();
+                filteredInterns = internMembers.filter(member => 
+                    member.name.toLowerCase().includes(searchTerm) ||
+                    (member.grade && member.class && `${member.grade}${member.class}`.toLowerCase().includes(searchTerm)) ||
+                    member.department.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            filteredInterns.forEach(member => {
+                const startDate = new Date(member.internStartDate);
+                const diffTime = Math.abs(today - startDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                // 获取最近的考核记录
+                const memberEvaluations = evaluations.filter(e => e.memberId === member.id);
+                const latestEvaluation = memberEvaluations.length > 0 ? 
+                    memberEvaluations[memberEvaluations.length - 1] : null;
+                
+                const evaluationStatus = latestEvaluation ? latestEvaluation.result : '待考核';
+                
+                const row = document.createElement('tr');
+                if (selectedMembers.interns.includes(member.id)) {
+                    row.style.backgroundColor = '#e6f7ff';
+                }
+                
+                row.innerHTML = `
+                    <td><input type="checkbox" class="intern-checkbox" value="${member.id}" ${selectedMembers.interns.includes(member.id) ? 'checked' : ''}></td>
+                    <td>${member.name}</td>
+                    <td>${member.grade}${member.class}</td>
+                    <td>${member.department}</td>
+                    <td>${member.internStartDate}</td>
+                    <td>${diffDays}</td>
+                    <td>${evaluationStatus}</td>
+                    <td>
+                        <button class="action-btn promote-btn" data-id="${member.id}">转正</button>
+                        <button class="action-btn change-dept-btn" data-id="${member.id}">更改部门</button>
+                        <button class="action-btn blacklist-btn" data-id="${member.id}">加入黑名单</button>
+                    </td>
+                `;
+                internsList.appendChild(row);
+            });
+            
+            // 添加转正事件
+            document.querySelectorAll('#interns-list .promote-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    promoteMember(memberId);
+                });
+            });
+            
+            // 添加更改部门事件
+            document.querySelectorAll('#interns-list .change-dept-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    changeMemberDepartment(memberId);
+                });
+            });
+            
+            // 添加加入黑名单事件
+            document.querySelectorAll('#interns-list .blacklist-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberId = parseInt(this.getAttribute('data-id'));
+                    addInternToBlacklist(memberId);
+                });
+            });
+            
+            // 添加多选事件
+            document.querySelectorAll('#interns-list .intern-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const memberId = parseInt(this.value);
+                    if (this.checked) {
+                        if (!selectedMembers.interns.includes(memberId)) {
+                            selectedMembers.interns.push(memberId);
+                        }
+                    } else {
+                        selectedMembers.interns = selectedMembers.interns.filter(id => id !== memberId);
+                    }
+                    updateMultiSelectUI('interns');
+                });
+            });
+            
+            // 全选/取消全选
+            document.getElementById('interns-select-all').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('#interns-list .intern-checkbox');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                    const memberId = parseInt(checkbox.value);
+                    if (this.checked) {
+                        if (!selectedMembers.interns.includes(memberId)) {
+                            selectedMembers.interns.push(memberId);
+                        }
+                    } else {
+                        selectedMembers.interns = selectedMembers.interns.filter(id => id !== memberId);
+                    }
+                });
+                updateMultiSelectUI('interns');
+            });
+            
+            // 更新多选UI
+            updateMultiSelectUI('interns');
+            
+            // 批量加入奖励功能
+            document.getElementById('interns-batch-reward').addEventListener('click', function() {
+                if (selectedMembers.interns.length === 0) {
+                    alert('请先选择要加入奖励的成员！');
+                    return;
+                }
+                
+                const reason = prompt('请输入奖励原因：');
+                if (!reason) {
+                    alert('请输入奖励原因！');
+                    return;
+                }
+                
+                batchAddToRewards(selectedMembers.interns, reason);
+                resetMultiSelect('interns');
+            });
+            
+            // 更新实习期成员下拉列表
+            updateInternMembersDropdown();
+            
+            // 渲染考核记录
+            renderEvaluations();
+        }
+
+        // 一键将实习期成员加入黑名单
+        function addInternToBlacklist(memberId) {
+            const member = members.find(m => m.id === memberId);
+            if (!member) return;
+            
+            if (confirm(`确定要将 ${member.name} 加入黑名单吗？`)) {
+                const today = new Date();
+                const dateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+                
+                const newBlacklist = {
+                    id: blacklist.length > 0 ? Math.max(...blacklist.map(b => b.id)) + 1 : 1,
+                    name: member.name,
+                    grade: member.grade,
+                    class: member.class,
+                    department: member.department,
+                    reason: '实习期表现不佳',
+                    date: dateString
+                };
+                
+                blacklist.push(newBlacklist);
+                
+                // 从成员列表中删除该成员
+                members = members.filter(m => m.id !== memberId);
+                
+                renderAllData();
+                alert(`已将 ${member.name} 加入黑名单！`);
+            }
+        }
+
+        // 更新实习期成员下拉列表
+        function updateInternMembersDropdown() {
+            const evaluationMemberSelect = document.getElementById('evaluation-member');
+            evaluationMemberSelect.innerHTML = '<option value="">请选择成员</option>';
+            
+            const internMembers = members.filter(m => m.status === '实习');
+            internMembers.forEach(member => {
+                const option = document.createElement('option');
+                option.value = member.id;
+                option.textContent = `${member.name} (${member.department})`;
+                evaluationMemberSelect.appendChild(option);
+            });
+        }
+
+        // 渲染考核记录
+        function renderEvaluations() {
+            const evaluationList = document.getElementById('evaluation-list');
+            evaluationList.innerHTML = '';
+            
+            evaluations.forEach(evaluation => {
+                const member = members.find(m => m.id === evaluation.memberId);
+                if (!member) return;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${member.name}</td>
+                    <td>${evaluation.date}</td>
+                    <td>${evaluation.score}</td>
+                    <td>${evaluation.result}</td>
+                    <td>${evaluation.notes}</td>
+                    <td>
+                        <button class="action-btn delete-btn" data-id="${evaluation.id}">删除</button>
+                    </td>
+                `;
+                evaluationList.appendChild(row);
+            });
+            
+            // 添加删除考核记录事件
+            document.querySelectorAll('#evaluation-list .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const evaluationId = parseInt(this.getAttribute('data-id'));
+                    deleteEvaluation(evaluationId);
+                });
+            });
+        }
+
+        // 删除考核记录
+        function deleteEvaluation(id) {
+            if (confirm('确定要删除该考核记录吗？')) {
+                evaluations = evaluations.filter(e => e.id !== id);
+                renderAllData();
+                alert('考核记录删除成功！');
+            }
+        }
+
+        // 渲染预选团员页面
+        function renderCandidates() {
+            const candidatesList = document.getElementById('candidates-list');
+            candidatesList.innerHTML = '';
+            
+            // 更新预选团员下拉列表
+            const candidateMemberSelect = document.getElementById('candidate-member');
+            candidateMemberSelect.innerHTML = '<option value="">请选择成员</option>';
+            
+            // 只显示正式成员
+            const formalMembers = members.filter(m => m.status === '正式');
+            formalMembers.forEach(member => {
+                // 检查是否已经是预选团员
+                const isCandidate = candidates.some(c => c.id === member.id);
+                if (!isCandidate) {
+                    const option = document.createElement('option');
+                    option.value = member.id;
+                    option.textContent = `${member.name} (${member.department})`;
+                    candidateMemberSelect.appendChild(option);
+                }
+            });
+            
+            // 根据搜索条件过滤预选团员
+            let filteredCandidates = candidates;
+            if (searchState.candidates) {
+                const searchTerm = searchState.candidates.toLowerCase();
+                filteredCandidates = candidates.filter(candidate => 
+                    candidate.name.toLowerCase().includes(searchTerm) ||
+                    (candidate.grade && candidate.class && `${candidate.grade}${candidate.class}`.toLowerCase().includes(searchTerm)) ||
+                    candidate.department.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            filteredCandidates.forEach(candidate => {
+                const row = document.createElement('tr');
+                row.className = 'candidate-member';
+                if (selectedMembers.candidates.includes(candidate.id)) {
+                    row.style.backgroundColor = '#e6f7ff';
+                }
+                
+                row.innerHTML = `
+                    <td><input type="checkbox" class="candidate-checkbox" value="${candidate.id}" ${selectedMembers.candidates.includes(candidate.id) ? 'checked' : ''}></td>
+                    <td>${candidate.name}</td>
+                    <td>${candidate.grade}${candidate.class}</td>
+                    <td>${candidate.department}</td>
+                    <td>${candidate.position}</td>
+                    <td>${candidate.attendanceCount || 0}</td>
+                    <td>${candidate.phone}</td>
+                    <td>
+                        <button class="action-btn delete-btn" data-id="${candidate.id}">删除</button>
+                    </td>
+                `;
+                candidatesList.appendChild(row);
+            });
+            
+            // 添加删除预选团员事件
+            document.querySelectorAll('#candidates-list .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const candidateId = parseInt(this.getAttribute('data-id'));
+                    deleteCandidate(candidateId);
+                });
+            });
+            
+            // 添加多选事件
+            document.querySelectorAll('#candidates-list .candidate-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const candidateId = parseInt(this.value);
+                    if (this.checked) {
+                        if (!selectedMembers.candidates.includes(candidateId)) {
+                            selectedMembers.candidates.push(candidateId);
+                        }
+                    } else {
+                        selectedMembers.candidates = selectedMembers.candidates.filter(id => id !== candidateId);
+                    }
+                    updateMultiSelectUI('candidates');
+                });
+            });
+            
+            // 全选/取消全选
+            document.getElementById('candidates-select-all').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('#candidates-list .candidate-checkbox');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                    const candidateId = parseInt(checkbox.value);
+                    if (this.checked) {
+                        if (!selectedMembers.candidates.includes(candidateId)) {
+                            selectedMembers.candidates.push(candidateId);
+                        }
+                    } else {
+                        selectedMembers.candidates = selectedMembers.candidates.filter(id => id !== candidateId);
+                    }
+                });
+                updateMultiSelectUI('candidates');
+            });
+            
+            // 更新多选UI
+            updateMultiSelectUI('candidates');
+            
+            // 批量加入奖励功能
+            document.getElementById('candidates-batch-reward').addEventListener('click', function() {
+                if (selectedMembers.candidates.length === 0) {
+                    alert('请先选择要加入奖励的成员！');
+                    return;
+                }
+                
+                const reason = prompt('请输入奖励原因：');
+                if (!reason) {
+                    alert('请输入奖励原因！');
+                    return;
+                }
+                
+                batchAddToRewards(selectedMembers.candidates, reason);
+                resetMultiSelect('candidates');
+            });
+        }
+
+        // 添加预选团员
+        document.getElementById('add-candidate-btn').addEventListener('click', function() {
+            const memberId = parseInt(document.getElementById('candidate-member').value);
+            
+            if (!memberId) {
+                alert('请选择成员！');
+                return;
+            }
+            
+            const member = members.find(m => m.id === memberId);
+            if (!member) return;
+            
+            // 检查是否已经是预选团员
+            const isCandidate = candidates.some(c => c.id === memberId);
+            if (isCandidate) {
+                alert('该成员已经是预选团员！');
+                return;
+            }
+            
+            // 添加为预选团员
+            const newCandidate = {
+                id: member.id,
+                name: member.name,
+                grade: member.grade,
+                class: member.class,
+                department: member.department,
+                position: member.position,
+                phone: member.phone,
+                status: member.status,
+                attendanceCount: member.attendanceCount,
+                volunteer1: member.volunteer1,
+                volunteer2: member.volunteer2
+            };
+            
+            candidates.push(newCandidate);
+            renderAllData();
+            
+            // 清空表单
+            document.getElementById('candidate-member').value = '';
+            
+            alert('预选团员添加成功！');
+        });
+
+        // 删除预选团员
+        function deleteCandidate(id) {
+            if (confirm('确定要删除该预选团员吗？')) {
+                candidates = candidates.filter(c => c.id !== id);
+                renderAllData();
+                alert('预选团员删除成功！');
+            }
+        }
+
+        // 渲染部门分配
+        function renderDepartments() {
+            const departmentListContainer = document.getElementById('department-list-container');
+            departmentListContainer.innerHTML = '';
+            
+            // 根据搜索条件过滤部门
+            let filteredDepartments = departments;
+            if (searchState.departments) {
+                const searchTerm = searchState.departments.toLowerCase();
+                filteredDepartments = departments.filter(dept => 
+                    dept.name.toLowerCase().includes(searchTerm) ||
+                    dept.description.toLowerCase().includes(searchTerm) ||
+                    members.some(m => m.department === dept.name && 
+                        (m.name.toLowerCase().includes(searchTerm) || 
+                         (m.grade && m.class && `${m.grade}${member.class}`.toLowerCase().includes(searchTerm))))
+                );
+            }
+            
+            filteredDepartments.forEach(dept => {
+                const deptMembers = members.filter(m => m.department === dept.name);
+                
+                const departmentItem = document.createElement('div');
+                departmentItem.className = 'department-item';
+                departmentItem.innerHTML = `
+                    <h3>${dept.name} <span style="font-size: 14px; color: #666;">(成员: ${deptMembers.length})</span></h3>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;">${dept.description}</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>职位</th>
+                                    <th>班别</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody id="${dept.name}-department">
+                                <!-- 部门成员数据将通过JavaScript动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                departmentListContainer.appendChild(departmentItem);
+                
+                // 渲染部门成员
+                const tbody = document.getElementById(`${dept.name}-department`);
+                tbody.innerHTML = '';
+                
+                deptMembers.forEach(member => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${member.name} ${member.status === '实习' ? '<span class="intern-badge">实习</span>' : ''}</td>
+                        <td>${member.position}</td>
+                        <td>${member.grade}${member.class}</td>
+                        <td>${member.status}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            });
+            
+            // 更新部门分配页面的成员下拉列表
+            updateAssignMembersDropdown();
+        }
+
+        // 更新部门分配页面的成员下拉列表
+        function updateAssignMembersDropdown() {
+            const assignMemberSelect = document.getElementById('assign-member');
+            assignMemberSelect.innerHTML = '<option value="">请选择成员</option>';
+            
+            members.forEach(member => {
+                const option = document.createElement('option');
+                option.value = member.id;
+                option.textContent = `${member.name} (${member.department} - ${member.position})`;
+                assignMemberSelect.appendChild(option);
+            });
+            
+            // 更新部门分配页面的部门下拉列表
+            const assignDepartmentSelect = document.getElementById('assign-department');
+            assignDepartmentSelect.innerHTML = '<option value="">请选择部门</option>';
+            departments.forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept.name;
+                option.textContent = dept.name;
+                assignDepartmentSelect.appendChild(option);
+            });
+        }
+
+        // 部门分配功能
+        document.getElementById('assign-dept-btn').addEventListener('click', function() {
+            const memberId = parseInt(document.getElementById('assign-member').value);
+            const department = document.getElementById('assign-department').value;
+            
+            if (!memberId || !department) {
+                alert('请选择成员和部门！');
+                return;
+            }
+            
+            const member = members.find(m => m.id === memberId);
+            if (member) {
+                member.department = department;
+                renderAllData();
+                
+                // 清空表单
+                document.getElementById('assign-member').value = '';
+                document.getElementById('assign-department').value = '';
+                
+                alert(`已将 ${member.name} 分配到 ${department}`);
+            }
+        });
+
+        // 渲染部门管理
+        function renderDepartmentManage() {
+            const departmentManageList = document.getElementById('department-manage-list');
+            departmentManageList.innerHTML = '';
+            
+            // 根据搜索条件过滤部门
+            let filteredDepartments = departments;
+            if (searchState.departmentManage) {
+                const searchTerm = searchState.departmentManage.toLowerCase();
+                filteredDepartments = departments.filter(dept => 
+                    dept.name.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            filteredDepartments.forEach(dept => {
+                const deptItem = document.createElement('div');
+                deptItem.className = 'department-manage-item';
+                deptItem.innerHTML = `
+                    <div class="department-info">
+                        <div class="department-name">${dept.name}</div>
+                        <div class="department-members">${dept.description} • 成员数量: ${dept.memberCount}</div>
+                    </div>
+                    <div class="department-actions">
+                        <button class="action-btn edit-btn" data-id="${dept.id}">修改名称</button>
+                        ${dept.memberCount === 0 ? 
+                            `<button class="action-btn delete-btn" data-id="${dept.id}">删除部门</button>` : 
+                            `<button class="action-btn delete-btn" data-id="${dept.id}" disabled title="该部门还有成员，无法删除">删除部门</button>`
+                        }
+                    </div>
+                `;
+                departmentManageList.appendChild(deptItem);
+            });
+            
+            // 添加修改部门名称事件
+            document.querySelectorAll('#department-manage-list .edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const departmentId = parseInt(this.getAttribute('data-id'));
+                    editDepartment(departmentId);
+                });
+            });
+            
+            // 添加删除部门事件
+            document.querySelectorAll('#department-manage-list .delete-btn:not([disabled])').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const departmentId = parseInt(this.getAttribute('data-id'));
+                    deleteDepartment(departmentId);
+                });
+            });
+        }
+
+        // 修改部门
+        function editDepartment(id) {
+            const department = departments.find(d => d.id === id);
+            if (!department) return;
+            
+            const newName = prompt(`请输入新的部门名称：`, department.name);
+            if (newName && newName.trim() !== '') {
+                const oldName = department.name;
+                department.name = newName;
+                
+                // 更新所有成员的部门信息
+                members.forEach(member => {
+                    if (member.department === oldName) {
+                        member.department = newName;
+                    }
+                });
+                
+                // 更新所有预选团员的部门信息
+                candidates.forEach(candidate => {
+                    if (candidate.department === oldName) {
+                        candidate.department = newName;
+                    }
+                });
+                
+                renderAllData();
+                alert('部门名称修改成功！');
+            }
+        }
+
+        // 删除部门
+        function deleteDepartment(id) {
+            const department = departments.find(d => d.id === id);
+            if (!department) return;
+            
+            if (confirm(`确定要删除部门 "${department.name}" 吗？此操作不可撤销。`)) {
+                // 检查该部门是否有成员
+                if (department.memberCount > 0) {
+                    alert('该部门还有成员，无法删除！请先将成员转移到其他部门。');
+                    return;
+                }
+                
+                departments = departments.filter(d => d.id !== id);
+                renderAllData();
+                alert(`部门 "${department.name}" 已删除！`);
+            }
+        }
+
+        // 添加部门
+        document.getElementById('add-department-btn').addEventListener('click', function() {
+            const name = document.getElementById('new-department-name').value.trim();
+            const description = document.getElementById('new-department-description').value.trim();
+            
+            if (!name) {
+                alert('请填写部门名称！');
+                return;
+            }
+            
+            // 检查部门是否已存在
+            if (departments.some(dept => dept.name === name)) {
+                alert('该部门已存在！');
+                return;
+            }
+            
+            const newDepartment = {
+                id: departments.length > 0 ? Math.max(...departments.map(d => d.id)) + 1 : 1,
+                name,
+                description: description || '暂无描述',
+                memberCount: 0
+            };
+            
+            departments.push(newDepartment);
+            renderAllData();
+            
+            // 清空表单
+            document.getElementById('new-department-name').value = '';
+            document.getElementById('new-department-description').value = '';
+            
+            alert('部门添加成功！');
+        });
+
+        // 渲染黑名单
+        function renderBlacklist() {
+            const blacklistList = document.getElementById('blacklist-list');
+            blacklistList.innerHTML = '';
+            
+            // 根据搜索条件过滤黑名单
+            let filteredBlacklist = blacklist;
+            if (searchState.blacklist) {
+                const searchTerm = searchState.blacklist.toLowerCase();
+                filteredBlacklist = blacklist.filter(item => 
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    (item.grade && item.class && `${item.grade}${item.class}`.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            filteredBlacklist.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${item.grade}${item.class}</td>
+                    <td>${item.department || '无'}</td>
+                    <td>${item.reason}</td>
+                    <td>${item.date}</td>
+                    <td>
+                        <button class="action-btn delete-btn" data-id="${item.id}">移除</button>
+                    </td>
+                `;
+                blacklistList.appendChild(row);
+            });
+            
+            // 添加移除黑名单事件
+            document.querySelectorAll('#blacklist-list .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const blacklistId = parseInt(this.getAttribute('data-id'));
+                    removeFromBlacklist(blacklistId);
+                });
+            });
+            
+            // 更新黑名单成员下拉列表
+            updateBlacklistMembersDropdown();
+        }
+
+        // 更新黑名单成员下拉列表
+        function updateBlacklistMembersDropdown() {
+            const blacklistMemberSelect = document.getElementById('blacklist-member');
+            blacklistMemberSelect.innerHTML = '<option value="">请选择成员</option>';
+            
+            // 显示所有正式成员和实习期成员
+            const allMembers = members.filter(m => m.status === '正式' || m.status === '实习');
+            allMembers.forEach(member => {
+                const option = document.createElement('option');
+                option.value = member.id;
+                option.textContent = `${member.name} (${member.grade}${member.class} - ${member.department} - ${member.status})`;
+                blacklistMemberSelect.appendChild(option);
+            });
+        }
+
+        // 从黑名单移除
+        function removeFromBlacklist(id) {
+            if (confirm('确定要将该成员从黑名单移除吗？')) {
+                blacklist = blacklist.filter(b => b.id !== id);
+                renderAllData();
+                alert('已从黑名单移除！');
+            }
+        }
+
+        // 添加到黑名单
+        document.getElementById('add-blacklist-btn').addEventListener('click', function() {
+            const memberId = parseInt(document.getElementById('blacklist-member').value);
+            const reason = document.getElementById('blacklist-reason').value.trim();
+            
+            if (!memberId || !reason) {
+                alert('请选择成员和填写原因！');
+                return;
+            }
+            
+            const member = members.find(m => m.id === memberId);
+            if (!member) {
+                alert('成员不存在！');
+                return;
+            }
+            
+            const today = new Date();
+            const dateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            
+            const newBlacklist = {
+                id: blacklist.length > 0 ? Math.max(...blacklist.map(b => b.id)) + 1 : 1,
+                name: member.name,
+                grade: member.grade,
+                class: member.class,
+                department: member.department,
+                reason,
+                date: dateString
+            };
+            
+            blacklist.push(newBlacklist);
+            
+            // 从成员列表中删除该成员
+            members = members.filter(m => m.id !== memberId);
+            
+            renderAllData();
+            
+            // 清空表单
+            document.getElementById('blacklist-member').value = '';
+            document.getElementById('blacklist-reason').value = '';
+            
+            alert('已添加到黑名单！');
+        });
+
+        // 渲染通知栏
+        function renderNotices() {
+            const noticeList = document.getElementById('notice-list');
+            noticeList.innerHTML = '';
+            
+            notices.forEach(notice => {
+                const item = document.createElement('li');
+                item.className = 'notice-item';
+                item.innerHTML = `
+                    <div class="notice-title">${notice.title}</div>
+                    <div class="notice-meta">发布时间: ${notice.date} | 发布部门: ${notice.publisher}</div>
+                    <div class="notice-content">${notice.content}</div>
+                `;
+                noticeList.appendChild(item);
+            });
+        }
+
+        // 发布通知
+        document.getElementById('add-notice-btn').addEventListener('click', function() {
+            const title = document.getElementById('notice-title').value.trim();
+            const content = document.getElementById('notice-content').value.trim();
+            
+            if (!title || !content) {
+                alert('请填写所有字段！');
+                return;
+            }
+            
+            const today = new Date();
+            const dateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            
+            const newNotice = {
+                id: notices.length > 0 ? Math.max(...notices.map(n => n.id)) + 1 : 1,
+                title,
+                content,
+                date: dateString,
+                publisher: currentUser.role
+            };
+            
+            notices.unshift(newNotice); // 添加到开头
+            renderAllData();
+            
+            // 清空表单
+            document.getElementById('notice-title').value = '';
+            document.getElementById('notice-content').value = '';
+            
+            alert('通知发布成功！');
+        });
+
+        // 渲染考勤管理
+        function renderAttendance() {
+            // 检查权限
+            const isAdminOrAttendance = currentUser.role.includes('管理员') || currentUser.role.includes('考勤员');
+            const permissionRestricted = document.getElementById('attendance-permission-restricted');
+            const attendanceFormContainer = document.getElementById('attendance-form-container');
+            const attendanceMultiAction = document.getElementById('attendance-multi-action');
+            
+            if (!isAdminOrAttendance) {
+                permissionRestricted.style.display = 'block';
+                attendanceFormContainer.style.display = 'none';
+                attendanceMultiAction.style.display = 'none';
+                return;
+            } else {
+                permissionRestricted.style.display = 'none';
+                attendanceFormContainer.style.display = 'block';
+            }
+            
+            // 更新考勤管理页面的成员下拉列表
+            updateAttendanceMembersDropdown();
+            
+            // 渲染部门考勤窗口
+            renderDepartmentAttendanceWindows();
+            
+            // 更新多选UI
+            updateMultiSelectUI('attendance');
+            
+            // 批量加入奖励功能
+            document.getElementById('attendance-batch-reward').addEventListener('click', function() {
+                if (selectedMembers.attendance.length === 0) {
+                    alert('请先选择要加入奖励的成员！');
+                    return;
+                }
+                
+                const reason = prompt('请输入奖励原因：');
+                if (!reason) {
+                    alert('请输入奖励原因！');
+                    return;
+                }
+                
+                batchAddToRewards(selectedMembers.attendance, reason);
+                resetMultiSelect('attendance');
+            });
+        }
+
+        // 更新考勤管理页面的成员下拉列表
+        function updateAttendanceMembersDropdown() {
+            const attendanceMemberSelect = document.getElementById('attendance-member');
+            attendanceMemberSelect.innerHTML = '<option value="">请选择成员</option>';
+            
+            // 只显示正式成员
+            const formalMembers = members.filter(m => m.status === '正式');
+            formalMembers.forEach(member => {
+                const option = document.createElement('option');
+                option.value = member.id;
+                option.textContent = `${member.name} (${member.department})`;
+                attendanceMemberSelect.appendChild(option);
+            });
+        }
+
+        // 渲染部门考勤窗口
+        function renderDepartmentAttendanceWindows() {
+            const departmentAttendanceWindows = document.getElementById('department-attendance-windows');
+            departmentAttendanceWindows.innerHTML = '';
+            
+            // 计算每个部门的考勤总次数
+            const departmentAttendance = {};
+            
+            departments.forEach(dept => {
+                departmentAttendance[dept.name] = 0;
+            });
+            
+            // 累加每个成员的考勤次数到对应部门
+            members.forEach(member => {
+                if (member.status === '正式' && departmentAttendance[member.department] !== undefined) {
+                    departmentAttendance[member.department] += member.attendanceCount || 0;
+                }
+            });
+            
+            // 为每个部门创建考勤窗口
+            departments.forEach(dept => {
+                // 获取该部门的成员并按考勤次数排序
+                const deptMembers = members
+                    .filter(m => m.department === dept.name && m.status === '正式')
+                    .sort((a, b) => (b.attendanceCount || 0) - (a.attendanceCount || 0));
+                
+                if (deptMembers.length === 0) return;
+                
+                const deptWindow = document.createElement('div');
+                deptWindow.className = 'dept-attendance-window';
+                deptWindow.innerHTML = `
+                    <div class="dept-attendance-header">
+                        <div class="dept-name">${dept.name}</div>
+                        <div class="dept-total">总考勤次数: ${departmentAttendance[dept.name]}</div>
+                    </div>
+                    <div class="table-container">
+                        <table class="attendance-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" class="attendance-dept-select-all" data-dept="${dept.name}"></th>
+                                    <th>排名</th>
+                                    <th>姓名</th>
+                                    <th>班别</th>
+                                    <th>职位</th>
+                                    <th>考勤次数</th>
+                                </tr>
+                            </thead>
+                            <tbody id="${dept.name}-attendance">
+                                <!-- 部门考勤数据将通过JavaScript动态添加 -->
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+                departmentAttendanceWindows.appendChild(deptWindow);
+                
+                // 渲染部门考勤数据
+                const tbody = document.getElementById(`${dept.name}-attendance`);
+                tbody.innerHTML = '';
+                
+                deptMembers.forEach((member, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><input type="checkbox" class="attendance-checkbox" value="${member.id}" ${selectedMembers.attendance.includes(member.id) ? 'checked' : ''}></td>
+                        <td>${index + 1}</td>
+                        <td>${member.name}</td>
+                        <td>${member.grade}${member.class}</td>
+                        <td>${member.position}</td>
+                        <td>${member.attendanceCount || 0}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+                // 添加部门全选事件
+                document.querySelector(`.attendance-dept-select-all[data-dept="${dept.name}"]`).addEventListener('change', function() {
+                    const checkboxes = document.querySelectorAll(`#${dept.name}-attendance .attendance-checkbox`);
+                    checkboxes.forEach(checkbox => {
+                        checkbox.checked = this.checked;
+                        const memberId = parseInt(checkbox.value);
+                        if (this.checked) {
+                            if (!selectedMembers.attendance.includes(memberId)) {
+                                selectedMembers.attendance.push(memberId);
+                            }
+                        } else {
+                            selectedMembers.attendance = selectedMembers.attendance.filter(id => id !== memberId);
+                        }
+                    });
+                    updateMultiSelectUI('attendance');
+                });
+            });
+            
+            // 添加考勤多选事件
+            document.querySelectorAll('.attendance-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const memberId = parseInt(this.value);
+                    if (this.checked) {
+                        if (!selectedMembers.attendance.includes(memberId)) {
+                            selectedMembers.attendance.push(memberId);
+                        }
+                    } else {
+                        selectedMembers.attendance = selectedMembers.attendance.filter(id => id !== memberId);
+                    }
+                    updateMultiSelectUI('attendance');
+                });
+            });
+        }
+
+        // 添加考勤记录
+        document.getElementById('add-attendance-btn').addEventListener('click', function() {
+            const memberId = parseInt(document.getElementById('attendance-member').value);
+            const count = parseInt(document.getElementById('attendance-count').value);
+            
+            if (!memberId || !count) {
+                alert('请填写所有字段！');
+                return;
+            }
+            
+            if (count < 1 || count > 10) {
+                alert('考勤次数必须在1-10之间！');
+                return;
+            }
+            
+            const today = new Date();
+            const dateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            
+            const newAttendance = {
+                id: attendanceRecords.length > 0 ? Math.max(...attendanceRecords.map(a => a.id)) + 1 : 1,
+                memberId,
+                date: dateString,
+                count
+            };
+            
+            attendanceRecords.push(newAttendance);
+            
+            // 更新成员的考勤总次数
+            const member = members.find(m => m.id === memberId);
+            if (member) {
+                member.attendanceCount = (member.attendanceCount || 0) + count;
+            }
+            
+            renderAllData();
+            
+            // 清空表单
+            document.getElementById('attendance-member').value = '';
+            document.getElementById('attendance-count').value = '';
+            
+            alert('考勤记录添加成功！');
+        });
+
+        // 渲染奖励情况
+        function renderRewards() {
+            const rewardsList = document.getElementById('rewards-list');
+            rewardsList.innerHTML = '';
+            
+            // 更新奖励成员下拉列表
+            const rewardMemberSelect = document.getElementById('reward-member');
+            rewardMemberSelect.innerHTML = '<option value="">请选择成员</option>';
+            
+            // 显示所有正式成员和实习期成员
+            const allMembers = members.filter(m => m.status === '正式' || m.status === '实习');
+            allMembers.forEach(member => {
+                // 检查是否已经在奖励列表中
+                const isRewarded = rewards.some(r => r.memberId === member.id);
+                if (!isRewarded) {
+                    const option = document.createElement('option');
+                    option.value = member.id;
+                    option.textContent = `${member.name} (${member.grade}${member.class} - ${member.department})`;
+                    rewardMemberSelect.appendChild(option);
+                }
+            });
+            
+            // 根据搜索条件过滤奖励成员
+            let filteredRewards = rewards;
+            if (searchState.rewards) {
+                const searchTerm = searchState.rewards.toLowerCase();
+                filteredRewards = rewards.filter(reward => 
+                    reward.name.toLowerCase().includes(searchTerm) ||
+                    (reward.grade && reward.class && `${reward.grade}${reward.class}`.toLowerCase().includes(searchTerm)) ||
+                    reward.department.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            filteredRewards.forEach(reward => {
+                const row = document.createElement('tr');
+                row.className = 'rewarded-member';
+                if (selectedMembers.rewards.includes(reward.id)) {
+                    row.style.backgroundColor = '#e6f7ff';
+                }
+                
+                row.innerHTML = `
+                    <td><input type="checkbox" class="reward-checkbox" value="${reward.id}" ${selectedMembers.rewards.includes(reward.id) ? 'checked' : ''}></td>
+                    <td>${reward.name} <span class="reward-badge">奖励</span></td>
+                    <td>${reward.grade}${reward.class}</td>
+                    <td>${reward.department}</td>
+                    <td>${reward.position}</td>
+                    <td>${reward.reason}</td>
+                    <td>${reward.date}</td>
+                    <td>
+                        <button class="action-btn delete-btn" data-id="${reward.id}">删除</button>
+                    </td>
+                `;
+                rewardsList.appendChild(row);
+            });
+            
+            // 添加删除奖励事件
+            document.querySelectorAll('#rewards-list .delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const rewardId = parseInt(this.getAttribute('data-id'));
+                    deleteReward(rewardId);
+                });
+            });
+            
+            // 添加多选事件
+            document.querySelectorAll('#rewards-list .reward-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const rewardId = parseInt(this.value);
+                    if (this.checked) {
+                        if (!selectedMembers.rewards.includes(rewardId)) {
+                            selectedMembers.rewards.push(rewardId);
+                        }
+                    } else {
+                        selectedMembers.rewards = selectedMembers.rewards.filter(id => id !== rewardId);
+                    }
+                    updateMultiSelectUI('rewards');
+                });
+            });
+            
+            // 全选/取消全选
+            document.getElementById('rewards-select-all').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('#rewards-list .reward-checkbox');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                    const rewardId = parseInt(checkbox.value);
+                    if (this.checked) {
+                        if (!selectedMembers.rewards.includes(rewardId)) {
+                            selectedMembers.rewards.push(rewardId);
+                        }
+                    } else {
+                        selectedMembers.rewards = selectedMembers.rewards.filter(id => id !== rewardId);
+                    }
+                });
+                updateMultiSelectUI('rewards');
+            });
+            
+            // 更新多选UI
+            updateMultiSelectUI('rewards');
+            
+            // 批量删除奖励
+            document.getElementById('rewards-batch-delete').addEventListener('click', function() {
+                if (selectedMembers.rewards.length === 0) {
+                    alert('请先选择要删除的奖励记录！');
+                    return;
+                }
+                
+                if (confirm(`确定要删除选中的 ${selectedMembers.rewards.length} 条奖励记录吗？`)) {
+                    rewards = rewards.filter(reward => !selectedMembers.rewards.includes(reward.id));
+                    renderAllData();
+                    resetMultiSelect('rewards');
+                    alert('奖励记录删除成功！');
+                }
+            });
+        }
+
+        // 添加奖励成员
+        document.getElementById('add-reward-btn').addEventListener('click', function() {
+            const memberId = parseInt(document.getElementById('reward-member').value);
+            const reason = document.getElementById('reward-reason').value.trim();
+            
+            if (!memberId || !reason) {
+                alert('请选择成员和填写奖励原因！');
+                return;
+            }
+            
+            const member = members.find(m => m.id === memberId);
+            if (!member) {
+                alert('成员不存在！');
+                return;
+            }
+            
+            // 检查是否已经在奖励列表中
+            const isRewarded = rewards.some(r => r.memberId === memberId);
+            if (isRewarded) {
+                alert('该成员已经在奖励列表中！');
+                return;
+            }
+            
+            const today = new Date();
+            const dateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            
+            const newReward = {
+                id: rewards.length > 0 ? Math.max(...rewards.map(r => r.id)) + 1 : 1,
+                memberId: member.id,
+                name: member.name,
+                grade: member.grade,
+                class: member.class,
+                department: member.department,
+                position: member.position,
+                reason,
+                date: dateString
+            };
+            
+            rewards.push(newReward);
+            renderAllData();
+            
+            // 清空表单
+            document.getElementById('reward-member').value = '';
+            document.getElementById('reward-reason').value = '';
+            
+            alert('奖励记录添加成功！');
+        });
+
+        // 删除奖励记录
+        function deleteReward(id) {
+            if (confirm('确定要删除该奖励记录吗？')) {
+                rewards = rewards.filter(r => r.id !== id);
+                renderAllData();
+                alert('奖励记录删除成功！');
+            }
+        }
+
+        // 批量添加到奖励
+        function batchAddToRewards(memberIds, reason) {
+            const today = new Date();
+            const dateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            
+            memberIds.forEach(memberId => {
+                const member = members.find(m => m.id === memberId);
+                if (member && !rewards.some(r => r.memberId === memberId)) {
+                    const newReward = {
+                        id: rewards.length > 0 ? Math.max(...rewards.map(r => r.id)) + 1 : 1,
+                        memberId: member.id,
+                        name: member.name,
+                        grade: member.grade,
+                        class: member.class,
+                        department: member.department,
+                        position: member.position,
+                        reason,
+                        date: dateString
+                    };
+                    
+                    rewards.push(newReward);
+                }
+            });
+            
+            renderAllData();
+            alert(`已将 ${memberIds.length} 个成员添加到奖励列表！`);
+        }
+
+        // 导出奖励数据到Excel
+        document.getElementById('export-rewards-btn').addEventListener('click', function() {
+            if (rewards.length === 0) {
+                alert('没有奖励数据可导出！');
+                return;
+            }
+            
+            // 创建CSV内容
+            let csvContent = "姓名,班别,部门,职位,奖励原因,添加日期\n";
+            
+            rewards.forEach(reward => {
+                csvContent += `"${reward.name}","${reward.grade}${reward.class}","${reward.department}","${reward.position}","${reward.reason}","${reward.date}"\n`;
+            });
+            
+            // 创建Blob并下载
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", `学生会奖励数据_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('奖励数据导出成功！');
+        });
+
+        // 添加成员
+        document.getElementById('add-member-btn').addEventListener('click', function() {
+            const name = document.getElementById('member-name').value.trim();
+            const grade = document.getElementById('member-grade').value;
+            const classVal = document.getElementById('member-class').value;
+            const department = document.getElementById('member-department').value;
+            const position = document.getElementById('member-position').value.trim();
+            const phone = document.getElementById('member-phone').value.trim();
+            const status = document.getElementById('member-status').value;
+            const volunteer1 = document.getElementById('member-volunteer1').value;
+            const volunteer2 = document.getElementById('member-volunteer2').value;
+            const internStartDate = document.getElementById('intern-start-date').value;
+            
+            // 只验证必填字段
+            if (!name || !grade || !classVal || !department) {
+                alert('请填写姓名、年级、班级和部门！');
+                return;
+            }
+            
+            const newMember = {
+                id: members.length > 0 ? Math.max(...members.map(m => m.id)) + 1 : 1,
+                name,
+                grade,
+                class: classVal,
+                department,
+                position: position || '干事',
+                phone: phone || '未填写',
+                status,
+                attendanceCount: 0,
+                volunteer1: volunteer1 || '',
+                volunteer2: volunteer2 || ''
+            };
+            
+            if (status === '实习') {
+                newMember.internStartDate = internStartDate || new Date().toISOString().split('T')[0];
+            }
+            
+            members.push(newMember);
+            renderAllData();
+            
+            // 清空表单
+            document.getElementById('member-name').value = '';
+            document.getElementById('member-grade').value = '';
+            document.getElementById('member-class').value = '';
+            document.getElementById('member-department').value = '';
+            document.getElementById('member-position').value = '';
+            document.getElementById('member-phone').value = '';
+            document.getElementById('member-status').value = '正式';
+            document.getElementById('member-volunteer1').value = '';
+            document.getElementById('member-volunteer2').value = '';
+            document.getElementById('intern-start-date-field').style.display = 'none';
+            document.getElementById('intern-start-date').value = '';
+            
+            alert('成员添加成功！');
+        });
+
+        // 成员状态切换显示实习开始日期字段
+        document.getElementById('member-status').addEventListener('change', function() {
+            const internStartDateField = document.getElementById('intern-start-date-field');
+            if (this.value === '实习') {
+                internStartDateField.style.display = 'flex';
+            } else {
+                internStartDateField.style.display = 'none';
+            }
+        });
+
+        // 年级选择变化时更新班级选项
+        document.getElementById('member-grade').addEventListener('change', function() {
+            updateClassOptions('member-class', this.value);
+        });
+
+        // 更新班级选项
+        function updateClassOptions(selectId, grade) {
+            const classSelect = document.getElementById(selectId);
+            classSelect.innerHTML = '<option value="">请选择班级</option>';
+            
+            if (grade) {
+                for (let i = 1; i <= 8; i++) {
+                    const option = document.createElement('option');
+                    option.value = `${i}班`;
+                    option.textContent = `${i}班`;
+                    classSelect.appendChild(option);
+                }
+            }
+        }
+
+        // 成员转正
+        function promoteMember(id) {
+            if (confirm('确定要将该实习期成员转为正式成员吗？')) {
+                const member = members.find(m => m.id === id);
+                if (member) {
+                    member.status = '正式';
+                    member.attendanceCount = 0; // 转正后考勤次数重置为0
+                    delete member.internStartDate; // 移除实习开始日期
+                    renderAllData();
+                    alert('成员转正成功！');
+                }
+            }
+        }
+
+        // 更改成员部门
+        function changeMemberDepartment(id) {
+            const member = members.find(m => m.id === id);
+            if (!member) return;
+            
+            let departmentOptions = departments.map(dept => dept.name).join(', ');
+            const newDepartment = prompt(`请为 ${member.name} 选择新部门：\n\n可选部门: ${departmentOptions}`, member.department);
+            
+            if (newDepartment && newDepartment.trim() !== '') {
+                const validDepartments = departments.map(dept => dept.name);
+                if (validDepartments.includes(newDepartment)) {
+                    member.department = newDepartment;
+                    renderAllData();
+                    alert(`已将 ${member.name} 的部门更改为 ${newDepartment}`);
+                } else {
+                    alert('请输入有效的部门名称！');
+                }
+            }
+        }
+
+        // 添加考核记录
+        document.getElementById('add-evaluation-btn').addEventListener('click', function() {
+            const memberId = parseInt(document.getElementById('evaluation-member').value);
+            const date = document.getElementById('evaluation-date').value;
+            const score = parseInt(document.getElementById('evaluation-score').value);
+            const result = document.getElementById('evaluation-result').value;
+            const notes = document.getElementById('evaluation-notes').value.trim();
+            
+            if (!memberId || !date || !score || !result || !notes) {
+                alert('请填写所有字段！');
+                return;
+            }
+            
+            if (score < 1 || score > 10) {
+                alert('考核分数必须在1-10之间！');
+                return;
+            }
+            
+            const newEvaluation = {
+                id: evaluations.length > 0 ? Math.max(...evaluations.map(e => e.id)) + 1 : 1,
+                memberId,
+                date,
+                score,
+                result,
+                notes
+            };
+            
+            evaluations.push(newEvaluation);
+            renderAllData();
+            
+            // 清空表单
+            document.getElementById('evaluation-member').value = '';
+            document.getElementById('evaluation-date').value = '';
+            document.getElementById('evaluation-score').value = '';
+            document.getElementById('evaluation-result').value = '优秀';
+            document.getElementById('evaluation-notes').value = '';
+            
+            alert('考核记录添加成功！');
+        });
+
+        // 更新多选UI
+        function updateMultiSelectUI(type) {
+            const count = selectedMembers[type].length;
+            const multiActionBar = document.getElementById(`${type}-multi-action`);
+            const selectedCount = document.getElementById(`${type}-selected-count`);
+            
+            selectedCount.textContent = count;
+            
+            if (count > 0) {
+                multiActionBar.style.display = 'flex';
+            } else {
+                multiActionBar.style.display = 'none';
+            }
+        }
+
+        // 重置多选状态
+        function resetMultiSelect(type) {
+            selectedMembers[type] = [];
+            updateMultiSelectUI(type);
+        }
+
+        // 初始化事件监听器
+        function initEventListeners() {
+            // 选项卡切换功能
+            const navTabs = document.querySelectorAll('.nav-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 考勤员只能访问考勤管理页面
+                    if (currentUser && currentUser.role.includes('考勤员') && tabId !== 'attendance') {
+                        alert('您没有权限访问此页面！');
+                        return;
+                    }
+                    
+                    // 移除所有活动状态
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // 添加当前活动状态
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // 特殊处理：更新实习期成员下拉列表
+                    if (tabId === 'interns') {
+                        updateInternMembersDropdown();
+                    }
+                    
+                    // 特殊处理：更新部门分配页面的成员下拉列表
+                    if (tabId === 'departments') {
+                        updateAssignMembersDropdown();
+                    }
+                    
+                    // 特殊处理：更新考勤管理页面的成员下拉列表
+                    if (tabId === 'attendance') {
+                        updateAttendanceMembersDropdown();
+                    }
+                    
+                    // 特殊处理：更新黑名单成员下拉列表
+                    if (tabId === 'blacklist') {
+                        updateBlacklistMembersDropdown();
+                    }
+                    
+                    // 特殊处理：重置多选状态
+                    if (tabId === 'members') {
+                        resetMultiSelect('members');
+                    } else if (tabId === 'interns') {
+                        resetMultiSelect('interns');
+                    } else if (tabId === 'candidates') {
+                        resetMultiSelect('candidates');
+                    } else if (tabId === 'attendance') {
+                        resetMultiSelect('attendance');
+                    } else if (tabId === 'rewards') {
+                        resetMultiSelect('rewards');
+                    }
+                });
+            });
+            
+            // 搜索功能
+            // 成员管理搜索
+            document.getElementById('member-search-btn').addEventListener('click', function() {
+                searchState.members = document.getElementById('member-search').value.trim();
+                renderMembers();
+            });
+
+            document.getElementById('member-reset-search').addEventListener('click', function() {
+                document.getElementById('member-search').value = '';
+                searchState.members = '';
+                renderMembers();
+            });
+            
+            // 实习期成员搜索
+            document.getElementById('intern-search-btn').addEventListener('click', function() {
+                searchState.interns = document.getElementById('intern-search').value.trim();
+                renderInterns();
+            });
+
+            document.getElementById('intern-reset-search').addEventListener('click', function() {
+                document.getElementById('intern-search').value = '';
+                searchState.interns = '';
+                renderInterns();
+            });
+            
+            // 预选团员搜索
+            document.getElementById('candidate-search-btn').addEventListener('click', function() {
+                searchState.candidates = document.getElementById('candidate-search').value.trim();
+                renderCandidates();
+            });
+
+            document.getElementById('candidate-reset-search').addEventListener('click', function() {
+                document.getElementById('candidate-search').value = '';
+                searchState.candidates = '';
+                renderCandidates();
+            });
+            
+            // 部门分配搜索
+            document.getElementById('department-search-btn').addEventListener('click', function() {
+                searchState.departments = document.getElementById('department-search').value.trim();
+                renderDepartments();
+            });
+
+            document.getElementById('department-reset-search').addEventListener('click', function() {
+                document.getElementById('department-search').value = '';
+                searchState.departments = '';
+                renderDepartments();
+            });
+            
+            // 部门管理搜索
+            document.getElementById('department-manage-search-btn').addEventListener('click', function() {
+                searchState.departmentManage = document.getElementById('department-manage-search').value.trim();
+                renderDepartmentManage();
+            });
+
+            document.getElementById('department-manage-reset-search').addEventListener('click', function() {
+                document.getElementById('department-manage-search').value = '';
+                searchState.departmentManage = '';
+                renderDepartmentManage();
+            });
+            
+            // 黑名单搜索
+            document.getElementById('blacklist-search-btn').addEventListener('click', function() {
+                searchState.blacklist = document.getElementById('blacklist-search').value.trim();
+                renderBlacklist();
+            });
+
+            document.getElementById('blacklist-reset-search').addEventListener('click', function() {
+                document.getElementById('blacklist-search').value = '';
+                searchState.blacklist = '';
+                renderBlacklist();
+            });
+            
+            // 奖励情况搜索
+            document.getElementById('reward-search-btn').addEventListener('click', function() {
+                searchState.rewards = document.getElementById('reward-search').value.trim();
+                renderRewards();
+            });
+
+            document.getElementById('reward-reset-search').addEventListener('click', function() {
+                document.getElementById('reward-search').value = '';
+                searchState.rewards = '';
+                renderRewards();
+            });
+            
+            // 模态框关闭功能
+            closeViewModal.addEventListener('click', function() {
+                viewMemberModal.style.display = 'none';
+            });
+            
+            closeEditModal.addEventListener('click', function() {
+                editMemberModal.style.display = 'none';
+                currentEditMemberId = null;
+            });
+            
+            // 点击模态框外部关闭
+            window.addEventListener('click', function(event) {
+                if (event.target === viewMemberModal) {
+                    viewMemberModal.style.display = 'none';
+                }
+                if (event.target === editMemberModal) {
+                    editMemberModal.style.display = 'none';
+                    currentEditMemberId = null;
+                }
+            });
+            
+            // 数据导出功能
+            document.getElementById('export-data-btn').addEventListener('click', function() {
+                const dataToExport = {
+                    members,
+                    departments,
+                    blacklist,
+                    notices,
+                    evaluations,
+                    attendanceRecords,
+                    candidates,
+                    rewards,
+                    exportDate: new Date().toISOString()
+                };
+                
+                const dataStr = JSON.stringify(dataToExport, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `学生会管理系统数据_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                alert('数据导出成功！');
+            });
+
+            // 数据导入功能
+            document.getElementById('import-data-btn').addEventListener('click', function() {
+                document.getElementById('import-file').click();
+            });
+
+            document.getElementById('import-file').addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const importedData = JSON.parse(e.target.result);
+                        
+                        if (confirm('导入数据将覆盖当前所有数据，确定要继续吗？')) {
+                            // 确保导入的数据格式正确
+                            if (importedData.members && Array.isArray(importedData.members)) {
+                                members = importedData.members;
+                                // 确保每个成员都有必要的字段
+                                members.forEach(member => {
+                                    if (member.attendanceCount === undefined) {
+                                        member.attendanceCount = 0;
+                                    }
+                                    if (member.volunteer1 === undefined) {
+                                        member.volunteer1 = '';
+                                    }
+                                    if (member.volunteer2 === undefined) {
+                                        member.volunteer2 = '';
+                                    }
+                                });
+                            }
+                            if (importedData.departments && Array.isArray(importedData.departments)) {
+                                departments = importedData.departments;
+                            }
+                            if (importedData.blacklist && Array.isArray(importedData.blacklist)) {
+                                blacklist = importedData.blacklist;
+                            }
+                            if (importedData.notices && Array.isArray(importedData.notices)) {
+                                notices = importedData.notices;
+                            }
+                            if (importedData.evaluations && Array.isArray(importedData.evaluations)) {
+                                evaluations = importedData.evaluations;
+                            }
+                            if (importedData.attendanceRecords && Array.isArray(importedData.attendanceRecords)) {
+                                attendanceRecords = importedData.attendanceRecords;
+                            }
+                            if (importedData.candidates && Array.isArray(importedData.candidates)) {
+                                candidates = importedData.candidates;
+                            }
+                            if (importedData.rewards && Array.isArray(importedData.rewards)) {
+                                rewards = importedData.rewards;
+                            }
+                            
+                            renderAllData();
+                            alert('数据导入成功！');
+                        }
+                    } catch (error) {
+                        alert('文件格式错误，请选择正确的数据文件！');
+                    }
+                };
+                reader.readAsText(file);
+                
+                // 清空文件输入，以便可以再次选择同一文件
+                event.target.value = '';
+            });
+
+            // 重置数据功能
+            document.getElementById('reset-data-btn').addEventListener('click', function() {
+                if (confirm('确定要重置所有数据吗？此操作不可撤销，所有数据将恢复为初始状态！')) {
+                    // 清除本地存储
+                    localStorage.removeItem(STORAGE_KEYS.MEMBERS);
+                    localStorage.removeItem(STORAGE_KEYS.DEPARTMENTS);
+                    localStorage.removeItem(STORAGE_KEYS.BLACKLIST);
+                    localStorage.removeItem(STORAGE_KEYS.NOTICES);
+                    localStorage.removeItem(STORAGE_KEYS.EVALUATIONS);
+                    localStorage.removeItem(STORAGE_KEYS.ATTENDANCE);
+                    localStorage.removeItem(STORAGE_KEYS.CANDIDATES);
+                    localStorage.removeItem(STORAGE_KEYS.REWARDS);
+                    localStorage.removeItem(STORAGE_KEYS.LAST_SAVE_TIME);
+                    
+                    // 重新加载初始数据
+                    data = loadDataFromStorage();
+                    members = data.members;
+                    departments = data.departments;
+                    blacklist = data.blacklist;
+                    notices = data.notices;
+                    evaluations = data.evaluations;
+                    attendanceRecords = data.attendanceRecords;
+                    candidates = data.candidates;
+                    rewards = data.rewards;
+                    
+                    renderAllData();
+                    alert('数据重置成功！');
+                }
+            });
+            
+            // 批量取消选择功能
+            document.getElementById('members-batch-cancel').addEventListener('click', function() {
+                resetMultiSelect('members');
+            });
+            
+            document.getElementById('interns-batch-cancel').addEventListener('click', function() {
+                resetMultiSelect('interns');
+            });
+            
+            document.getElementById('candidates-batch-cancel').addEventListener('click', function() {
+                resetMultiSelect('candidates');
+            });
+            
+            document.getElementById('attendance-batch-cancel').addEventListener('click', function() {
+                resetMultiSelect('attendance');
+            });
+            
+            document.getElementById('rewards-batch-cancel').addEventListener('click', function() {
+                resetMultiSelect('rewards');
+            });
+        }
+
+        // 初始化
+        function init() {
+            console.log('系统初始化中...');
+            initEventListeners();
+            console.log('系统初始化完成');
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
